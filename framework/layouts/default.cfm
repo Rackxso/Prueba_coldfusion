@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
+    <cfoutput>#view("shared/debug")#</cfoutput>
     <cfoutput>#body#</cfoutput>
 </body>
 </html>
