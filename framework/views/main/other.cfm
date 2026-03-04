@@ -1,4 +1,4 @@
 <cfoutput>
-  <p>Goodbye FW/1</p>
-  <p><a href="#buildURL('main')#">Come back</a>!</p>
+    <h1>See Ya!</h1>
+    <a href="#buildURL('main')#">Go back!?</a>
 </cfoutput>

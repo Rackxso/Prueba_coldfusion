@@ -1,4 +1,4 @@
-component extends=framework.one{
+component {
     // Version: FW/1 4.3.0
 
     // copy this to your application root to use as your Application.cfc

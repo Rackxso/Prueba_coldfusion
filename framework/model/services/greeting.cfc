@@ -1,5 +1,5 @@
-component {
-    function greet( string name ) {
+component  {
+    function greet( string name ){
         return "so-called " & name;
     }
 }
