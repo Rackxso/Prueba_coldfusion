@@ -17,7 +17,11 @@ function logout(struct rc) {
     cflocation(url="?action=main.login", addtoken=false);
 }
 
-    function home(struct rc) {
+    
+function home(struct rc) {
+    if (NOT structKeyExists(session, "usuario")) {
+        variables.fw.redirect("main.login");
     }
+}
 
 }

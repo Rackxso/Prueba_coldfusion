@@ -1,12 +1,14 @@
+<!--- layout.cfm --->
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi App</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!--- tailwind.config, fonts, etc. --->
 </head>
-<body>
-    <cfoutput>#body#</cfoutput>
+<body class="bg-paper font-sans min-h-screen">
+    <cfinclude template="../views/main/header.cfm">
+    <main>
+        <cfoutput>#body#</cfoutput>
+    </main>
 </body>
 </html>
