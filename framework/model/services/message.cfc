@@ -1,6 +1,6 @@
 component {
     function getAllMessages(){
-        return "All messages";
+        return ["All", "Messages", "This", "Is", "A", "Test"];
     }
     function getMessage( string id ){
         return "The message with id #id#";
