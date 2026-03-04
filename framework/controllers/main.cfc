@@ -2,13 +2,13 @@ component {
 
     function login(struct rc) {
         try{
-            throw( type="PruebaDebug", message="El panel de debug funciona!", detail="Este es el detalle del error de prueba");
+            // throw( type="PruebaDebug", message="El panel de debug funciona!", detail="Este es el detalle del error de prueba");
             rc.errors=[];
             if (structKeyExists(rc, "usuario")) {
                 if (rc.usuario == "admin" && rc.password == "1234") {
                     session.logueado = true;
                     session.usuario = rc.usuario;
-                    cflocation(url="?action=main.home", addtoken=false);
+                    cflocation(url="?action=main.home2", addtoken=false);
                 } else {
                     rc.error = "Usuario o contraseña incorrectos";
                 }

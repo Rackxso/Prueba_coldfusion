@@ -44,7 +44,18 @@ component extends="one" {
         return _get_framework_one().onApplicationStart();
     }
     function onError( exception, event ) {
-        return _get_framework_one().onError( exception, event );
+        var fw = _get_framework_one();
+
+        // Guardamos el error en el request scope (disponible en toda la petición)
+        request._debug_exception = {
+            type       : arguments.exception.type,
+            message    : arguments.exception.message,
+            detail     : arguments.exception.detail ?: "",
+            stackTrace : arguments.exception.stackTrace ?: "",
+            event      : arguments.event ?: ""
+        };
+
+        return fw.onError( arguments.exception, arguments.event );
     }
     function onRequest( targetPath ) {
         return _get_framework_one().onRequest( targetPath );
