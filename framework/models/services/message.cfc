@@ -16,6 +16,12 @@ component {
              preview: "Quería solicitar los días del 15 al 22 de abril como días de descanso.", 
              fecha: "Dom 01", leido: true, avatar: "MF"}
         ];
+    function getAllMessagesArr(){
+        return mensajes;
+    }
+    function getMessageArr( string id ){
+        return mensajes[id];
+    }
     function getAllMessages(){
         return mensajes;
     }

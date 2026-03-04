@@ -29,7 +29,7 @@ component {
 
     function home(rc) {
         var messageService = new models.services.message();
-        rc.mensajes = messageService.getAllMessages();
+        rc.mensajes = messageService.getAllMessagesArr();
 
         rc.noLeidos = 0;
         for (var m in rc.mensajes) {
@@ -38,5 +38,7 @@ component {
     }
     function viewMessage(rc) {
         id = rc.id;
+        var messageService = new models.services.message();
+        rc.mensajes = messageService.getMessageArr(id);
     }
 }
