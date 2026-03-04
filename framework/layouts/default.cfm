@@ -1,5 +1,12 @@
-<cfoutput>
-  <div style="border: solid green 2px; padding: 20px;">
-    #body#
-  </div>
-</cfoutput>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <cfoutput>#body#</cfoutput>
+</body>
+</html>

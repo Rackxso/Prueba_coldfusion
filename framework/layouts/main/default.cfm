@@ -1,2 +1,5 @@
-<h1>Welcome to FW/1!</h1>
-<cfoutput>#body#</cfoutput>
+<cfoutput>
+    <div class="min-h-screen bg-gray-100">
+        #body#
+    </div>
+</cfoutput>

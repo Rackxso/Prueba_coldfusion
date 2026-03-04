@@ -1,5 +1,7 @@
 {
+    "enableRewrite":true,
     "web":{
+        "webroot":"",
         "rewrites":{
             "enable":true
         }
