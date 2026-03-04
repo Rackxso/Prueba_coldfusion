@@ -1,7 +1,23 @@
-component accessors=true {
-    property greetingService;
-    function default( struct rc ) {
-        param name="rc.name" default="anonymous";
-        rc.name = variables.greetingService.greet( rc.name );
+component {
+
+    function login(struct rc) {
+    if (structKeyExists(rc, "usuario")) {
+        if (rc.usuario == "admin" && rc.password == "1234") {
+            session.logueado = true;
+            session.usuario = rc.usuario;
+            cflocation(url="?action=main.home", addtoken=false);
+        } else {
+            rc.error = "Usuario o contraseña incorrectos";
+        }
     }
+}
+
+function logout(struct rc) {
+    sessionInvalidate();
+    cflocation(url="?action=main.login", addtoken=false);
+}
+
+    function home(struct rc) {
+    }
+
 }

@@ -1,4 +1,4 @@
-component {
+component extends="one" {
     // Version: FW/1 4.3.0
 
     // copy this to your application root to use as your Application.cfc
@@ -18,7 +18,9 @@ component {
         if ( !structKeyExists( request, '_framework_one' ) ) {
 
             // create your FW/1 application:
-            request._framework_one = new framework.one();
+            request._framework_one = new one({
+    base: "/framework"
+});
 
             // you can specify FW/1 configuration as an argument:
             // request._framework_one = new framework.one({
