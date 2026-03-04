@@ -1,3 +1,5 @@
+<cfinclude template="/views/lang/#session.lang#.cfm">
+
 <style>
     @keyframes fadeUp {
         from { opacity: 0; transform: translateY(12px); }
@@ -22,12 +24,16 @@
     <!--- Título + botones --->
     <div class="flex items-end justify-between flex-wrap gap-4 mb-8 fade-up">
         <div>
-            <h1 class="font-display text-4xl font-bold leading-none">Bandeja de entrada</h1>
+            <h1 class="font-display text-4xl font-bold leading-none">#lang.bandeja#</h1>
             <p class="text-xs text-ink-ghost font-light mt-1.5">
-                #arrayLen(rc.mensajes)# mensajes &mdash; #rc.noLeidos# sin leer
+                #arrayLen(rc.mensajes)# #lang.mensajes# &mdash; #rc.noLeidos# #lang.sinLeer#
             </p>
         </div>
         <div class="flex gap-3">
+            <a href="?action=main.toggleLang"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-white text-ink border border-line transition-all duration-200 hover:border-ink hover:bg-paper-warm no-underline">
+                #lang.idioma#
+            </a>
             <a href="?action=contactos.lista"
                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-white text-ink border border-line transition-all duration-200 hover:border-ink hover:bg-paper-warm no-underline">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -36,7 +42,7 @@
                     <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
                     <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                 </svg>
-                Ver contactos
+                #lang.verContactos#
             </a>
             <a href="?action=mensaje.nuevo"
                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-[##a83a22] text-white transition-all duration-200 hover:bg-[##a83a22] hover:-translate-y-px hover:shadow-lg no-underline">
@@ -44,7 +50,7 @@
                     <line x1="12" y1="5" x2="12" y2="19"/>
                     <line x1="5" y1="12" x2="19" y2="12"/>
                 </svg>
-                Nuevo mensaje
+                #lang.nuevoMensaje#
             </a>
         </div>
     </div>
@@ -55,9 +61,9 @@
         <!--- Toolbar --->
         <div class="flex items-center justify-between px-6 py-3.5 border-b border-line">
             <span class="text-xs text-ink-ghost">
-                <strong class="text-accent font-medium">#rc.noLeidos#</strong> sin leer de #arrayLen(rc.mensajes)#
+                <strong class="text-accent font-medium">#rc.noLeidos#</strong> #lang.sinLeer# de #arrayLen(rc.mensajes)#
             </span>
-            <input type="text" placeholder="Buscar mensajes…"
+            <input type="text" placeholder="#lang.buscar#"
                    class="border border-line rounded-md px-3 py-1.5 text-xs text-ink bg-paper w-48 outline-none transition-colors duration-200 focus:border-accent placeholder:text-ink-ghost">
         </div>
 
@@ -67,7 +73,7 @@
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                     <polyline points="22,6 12,13 2,6"/>
                 </svg>
-                <p class="text-sm">No hay mensajes en tu bandeja.</p>
+                <p class="text-sm">#lang.noMensajes#</p>
             </div>
         <cfelse>
             <cfloop array="#rc.mensajes#" item="msg">
@@ -92,7 +98,7 @@
 
                     <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
                         <span class="text-xs whitespace-nowrap #IIF(NOT msg.leido, DE('text-accent font-medium'), DE('text-ink-ghost'))#">
-                            #msg.fecha#
+                            #dateTimeFormat(msg.fecha, "dd/MM/yyyy HH:mm")#
                         </span>
                         <cfif NOT msg.leido>
                             <div class="w-2 h-2 rounded-full bg-accent"></div>

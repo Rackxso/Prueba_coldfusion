@@ -26,6 +26,12 @@ component {
         sessionInvalidate();
         cflocation(url="?action=main.login", addtoken=false);
     }
+    
+    function toggleLang(rc) {
+        session.lang = (session.lang == "es") ? "en" : "es";
+        var returnAction = structKeyExists(rc, "returnAction") ? rc.returnAction : "main.home";
+        variables.fw.redirect(returnAction);
+    }
 
     function home(rc) {
         var messageService = new models.services.message();
@@ -37,8 +43,10 @@ component {
         }
     }
     function viewMessage(rc) {
-        id = rc.id;
         var messageService = new models.services.message();
-        rc.mensajes = messageService.getMessageArr(id);
+        rc.mensaje = messageService.getMessageArr(id);
     }
+    // function viewMessage(rc) {
+    //     rc.mensaje = {id: 1, remitente: "prueba"};
+    // }
 }
