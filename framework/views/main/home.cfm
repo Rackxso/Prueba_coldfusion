@@ -14,8 +14,6 @@
     <cfif NOT m.leido><cfset noLeidos++></cfif>
 </cfloop>
 
-<!--- Header — ruta relativa desde views/main/ hacia views/ --->
-
 <style>
     @keyframes fadeUp {
         from { opacity: 0; transform: translateY(12px); }

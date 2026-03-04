@@ -7,7 +7,7 @@
 </head>
 
 <body class="bg-paper font-sans min-h-screen">
-    <cfinclude template="../views/main/header.cfm">
+    <cfinclude template="../views/shared/header.cfm">
     <cfoutput>#view("shared/debug")#</cfoutput>
     <main>
         <cfoutput>#body#</cfoutput>
