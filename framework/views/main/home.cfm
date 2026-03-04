@@ -71,7 +71,7 @@
             </div>
         <cfelse>
             <cfloop array="#rc.mensajes#" item="msg">
-                <a href="?action=mensaje.ver&id=#msg.id#"
+                <a href="?action=main.viewMessage&id=#msg.id#"
                    class="message-row #IIF(NOT msg.leido, DE('unread'), DE(''))# grid items-center gap-4 px-6 py-4 border-b border-line last:border-b-0 transition-colors duration-150 hover:bg-paper no-underline text-inherit"
                    style="grid-template-columns: 44px 1fr auto;">
 
