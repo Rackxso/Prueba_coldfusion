@@ -4,7 +4,6 @@
 
         <!--- Header --->
         <div class="flex items-center gap-2 bg-red-900 px-4 py-3">
-            <span class="text-red-400 text-lg">⚠</span>
             <span class="text-red-100 font-mono font-bold text-sm">
             <cfoutput>
                 [DEBUG] #arrayLen(rc.errors)# error(s) encontrado(s)

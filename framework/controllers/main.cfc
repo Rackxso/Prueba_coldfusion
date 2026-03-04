@@ -1,9 +1,8 @@
 component {
 
     function login(struct rc) {
-        throw( type="PruebaDebug", message="El panel de debug funciona!", detail="Este es el detalle del error de prueba" )
         try{
-            
+            throw( type="PruebaDebug", message="El panel de debug funciona!", detail="Este es el detalle del error de prueba");
             rc.errors=[];
             if (structKeyExists(rc, "usuario")) {
                 if (rc.usuario == "admin" && rc.password == "1234") {
@@ -28,7 +27,11 @@ component {
         cflocation(url="?action=main.login", addtoken=false);
     }
 
-    function home(struct rc) {
+    
+function home(struct rc) {
+    if (NOT structKeyExists(session, "usuario")) {
+        variables.fw.redirect("main.login");
     }
+}
 
 }
