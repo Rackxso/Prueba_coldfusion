@@ -15,13 +15,25 @@ component extends="one" {
     // this.mappings[ '/app' ] expandPath( '../path/to/app' );
     this.mappings["/models"] = expandPath("./models");
 
+    this.javaSettings = {
+        loadPaths : [ expandPath("/framework/db/") ],
+        reloadOnChange : false
+    };
+
+    this.datasources["miAppDB"] = {
+        type          : "other",
+        class         : "org.sqlite.JDBC",
+        connectionString : "jdbc:sqlite:" & expandPath("/framework/db/app.db")
+    };
+
     function _get_framework_one() {
         if ( !structKeyExists( request, '_framework_one' ) ) {
 
             // create your FW/1 application:
             request._framework_one = new one({
-    base: "/framework"
-});
+                base           : "/framework",
+                unhandledPaths : "/framework/setup.cfm"
+            });
 
             // you can specify FW/1 configuration as an argument:
             // request._framework_one = new framework.one({

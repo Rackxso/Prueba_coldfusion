@@ -23,7 +23,31 @@ component {
         return mensajes[id];
     }
     function getAllMessages(){
-        return mensajes;
+        var dbPath = expandPath("/db/miAppDB.db");
+        var resultado = "";
+
+        queryExecute(
+            "SELECT 
+                m.id,
+                m.chat_id,
+                m.remitente,
+                m.asunto,
+                m.preview,
+                m.fecha,
+                m.leido,
+                m.avatar
+            FROM mensajes m
+            ORDER BY m.fecha DESC",
+            [],
+            {
+                datasource = {
+                    class = "org.sqlite.JDBC",
+                    connectionString = "jdbc:sqlite:" & dbPath
+                }
+            }
+        );
+        
+        return resultado;
     }
     function getMessage( string id ){
         return mensajes[id];
