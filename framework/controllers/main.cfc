@@ -1,4 +1,6 @@
 component {
+    variables.fw = "";
+    property name="message"; 
     function login(struct rc) {
         try{
             rc.errors=[];
@@ -25,9 +27,16 @@ component {
         cflocation(url="?action=main.login", addtoken=false);
     }
 
-    function home(struct rc) {
-        if (NOT structKeyExists(session, "usuario")) {
-            cflocation(url="?action=main.login", addtoken=false);
+    function home(rc) {
+        var messageService = new models.services.message();
+        rc.mensajes = messageService.getAllMessages();
+
+        rc.noLeidos = 0;
+        for (var m in rc.mensajes) {
+            if (!m.leido) rc.noLeidos++;
         }
+    }
+    function viewMessage(rc) {
+        id = rc.id;
     }
 }
