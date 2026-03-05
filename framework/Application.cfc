@@ -6,36 +6,16 @@ component extends="one" {
     this.mappings["/models"] = expandPath("./models");
     this.mappings["/views"] = expandPath("./views");
 
-    // this.javaSettings = {
-    //     loadPaths : [ expandPath("/framework/db/") ],
-    //     reloadOnChange : false
-    // };
-
-    // this.datasources["miAppDB"] = {
-    //     type          : "other",
-    //     class         : "org.sqlite.JDBC",
-    //     connectionString : "jdbc:sqlite:" & expandPath("/framework/db/app.db")
-    // };
+this.datasources["miapp"] = {
+    class: "org.sqlite.JDBC",
+    connectionString: "jdbc:sqlite:" & expandPath("./db/miAppDB.db")
+};
 
     function _get_framework_one() {
         if ( !structKeyExists( request, '_framework_one' ) ) {
             request._framework_one = new one({
-                base           : "/framework"
+                base: "/framework"
             });
-
-            // you can specify FW/1 configuration as an argument:
-            // request._framework_one = new framework.one({
-            //     base : '/app',
-            //     trace : true
-            // });
-
-            // if you need to override extension points, use
-            // MyApplication.cfc for those and then do:
-            // request._framework_one = new MyApplication({
-            //     base : '/app',
-            //     trace : true
-            // });
-
         }
         return request._framework_one;
     }
@@ -81,7 +61,7 @@ component extends="one" {
 
     var accion = structKeyExists(url, "action") ? url.action : "main.home";
 
-    var accionesPublicas = ["main.login", "main.toggleLang", "main.toggleTheme"];
+    var accionesPublicas = ["main.login", "main.toggleLang", "main.toggleTheme", "main.testdb"];
 
     if (!structKeyExists(session, "logueado") || !session.logueado) {
         if (!arrayFindNoCase(accionesPublicas, accion)) {

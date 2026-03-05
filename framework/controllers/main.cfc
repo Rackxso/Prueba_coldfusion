@@ -3,8 +3,7 @@ component {
     property name="message"; 
     function login(struct rc) {
         if (structKeyExists(rc, "usuario")) {
-            var auth = new services.AuthService();
-            if (auth.validarCredenciales(rc.usuario, rc.password)) {
+            if (validarCredenciales(rc.usuario, rc.password)) {
                 session.logueado = true;
                 session.usuario = rc.usuario;
                 location(url="?action=main.home", addToken=false);
@@ -34,6 +33,9 @@ component {
         var returnAction = structKeyExists(rc, "returnAction") ? rc.returnAction : "main.home";
         location(url="?action=#returnAction#", addToken=false);
     }
+    function testdb(rc) {
+    // vacía, FW/1 solo necesita que exista
+}
     
 
     function home(rc) {
