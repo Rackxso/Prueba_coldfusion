@@ -1,5 +1,10 @@
-<cfquery name="test" datasource="miapp">
-    SELECT id, chat_id, remitente, asunto, preview, fecha, leido, avatar
-    FROM mensajes
+<cfquery name="getUsers" datasource="app">
+    SELECT * FROM users
 </cfquery>
-<cfdump var="#test#">
+<cfoutput>
+    <ul>
+        <cfloop query="getUsers">
+            <li>#getUsers.nombre#</li>
+        </cfloop>
+    </ul>
+</cfoutput>

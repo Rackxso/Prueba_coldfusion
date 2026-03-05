@@ -6,10 +6,18 @@ component extends="one" {
     this.mappings["/models"] = expandPath("./models");
     this.mappings["/views"] = expandPath("./views");
 
-this.datasources["miapp"] = {
-    class: "org.sqlite.JDBC",
-    connectionString: "jdbc:sqlite:" & expandPath("./db/miAppDB.db")
-};
+    this.datasources = {
+    "app": {
+        "type": "mysql",
+        "host": "127.0.0.1",
+        "port": 3306,
+        "username": "root",
+        "password": "",
+        "database": "test"
+    }
+}
+
+    this.datasource = "app";
 
     function _get_framework_one() {
         if ( !structKeyExists( request, '_framework_one' ) ) {
