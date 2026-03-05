@@ -2,24 +2,20 @@ component {
     variables.fw = "";
     property name="message"; 
     function login(struct rc) {
-        try{
-            rc.errors=[];
-            if (structKeyExists(rc, "usuario")) {
-                if (rc.usuario == "admin" && rc.password == "1234") {
-                    session.logueado = true;
-                    session.usuario = rc.usuario;
-                    cflocation(url="?action=main.home", addtoken=false);
-                } else {
-                    rc.error = "Usuario o contraseña incorrectos";
-                }
+        if (structKeyExists(rc, "usuario")) {
+            var auth = new services.AuthService();
+            if (auth.validarCredenciales(rc.usuario, rc.password)) {
+                session.logueado = true;
+                session.usuario = rc.usuario;
+                location(url="?action=main.home", addToken=false);
+            } else {
+                rc.error = "Usuario o contraseña incorrectos";
             }
-        } catch ( any error ) {
-            rc.errors=[{
-                type: error.type,
-                message: error.message,
-                detail: error.detail,
-            }]
         }
+    }
+
+    function validarCredenciales(usuario, password) {
+        return usuario == "admin" && password == "1234";
     }
 
     function logout(struct rc) {
@@ -30,8 +26,15 @@ component {
     function toggleLang(rc) {
         session.lang = (session.lang == "es") ? "en" : "es";
         var returnAction = structKeyExists(rc, "returnAction") ? rc.returnAction : "main.home";
-        variables.fw.redirect(returnAction);
+        location(url="?action=#returnAction#", addToken=false);
     }
+
+    function toggleTheme(rc) {
+        session.theme = (session.theme == "light") ? "dark" : "light";
+        var returnAction = structKeyExists(rc, "returnAction") ? rc.returnAction : "main.home";
+        location(url="?action=#returnAction#", addToken=false);
+    }
+    
 
     function home(rc) {
         var messageService = new models.services.message();

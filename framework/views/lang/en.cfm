@@ -7,12 +7,14 @@
     "sinLeer": "unread",
     "verContactos": "View contacts",
     "nuevoMensaje": "New message",
-    "buscar": "Search messages…",
+    "buscar": "Search messages...",
     "noMensajes": "No messages in your inbox.",
     "eliminar": "Delete",
     "responder": "Reply",
     "volverBandeja": "Back to inbox",
-    "para": "'To': me",
+    "para": "To: me",
     "cerrarSesion": "Log out",
-    "idioma": "ES"
+    "idioma": "ES",
+    "temaClaro": "Light mode",
+    "temaOscuro": "Dark mode"
 }>

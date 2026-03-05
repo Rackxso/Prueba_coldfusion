@@ -74,23 +74,26 @@ component extends="one" {
         return _get_framework_one().onRequestEnd();
     }
     function onRequestStart( targetPath ) {
-        var fw = _get_framework_one();
-    
-    session.lang = session.lang ?: "en";  // ← aquí
+    var fw = _get_framework_one();
+
+    session.lang = session.lang ?: "en";
+    session.theme = session.theme ?: "light";
 
     var accion = structKeyExists(url, "action") ? url.action : "main.home";
 
+    var accionesPublicas = ["main.login", "main.toggleLang", "main.toggleTheme"];
+
     if (!structKeyExists(session, "logueado") || !session.logueado) {
-        if (accion != "main.login") {
-            fw.redirect("main.login");
+        if (!arrayFindNoCase(accionesPublicas, accion)) {
+            location(url="?action=main.login", addToken=false);
             return;
         }
     }
 
-        return _get_framework_one().onRequestStart( targetPath );
-    }
+    return _get_framework_one().onRequestStart( targetPath );
+}
     function onSessionStart() {
-        session.lang = "es";
+        session.lang = "en";
         return _get_framework_one().onSessionStart();
     }
 }

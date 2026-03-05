@@ -7,12 +7,14 @@
     "sinLeer": "sin leer",
     "verContactos": "Ver contactos",
     "nuevoMensaje": "Nuevo mensaje",
-    "buscar": "Buscar mensajes…",
+    "buscar": "Buscar mensajes...",
     "noMensajes": "No hay mensajes en tu bandeja.",
     "eliminar": "Eliminar",
     "responder": "Responder",
     "volverBandeja": "Volver a la bandeja",
     "para": "Para: mí",
     "cerrarSesion": "Cerrar sesión",
-    "idioma": "EN"
+    "idioma": "EN",
+    "temaClaro": "Tema claro",
+    "temaOscuro": "Tema oscuro"
 }>

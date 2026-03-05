@@ -19,23 +19,19 @@
 </style>
 
 <cfoutput>
-<div class="max-w-3xl mx-auto px-6 py-10">
+<div class="max-w-4xl mx-auto px-6 py-10">
 
     <!--- Título + botones --->
     <div class="flex items-end justify-between flex-wrap gap-4 mb-8 fade-up">
         <div>
-            <h1 class="font-display text-4xl font-bold leading-none">#lang.bandeja#</h1>
-            <p class="text-xs text-ink-ghost font-light mt-1.5">
+            <h1 class="font-display text-4xl font-bold leading-none text-ink dark:text-white">#lang.bandeja#</h1>
+            <p class="text-xs text-ink-ghost dark:text-gray-400 font-light mt-1.5">
                 #arrayLen(rc.mensajes)# #lang.mensajes# &mdash; #rc.noLeidos# #lang.sinLeer#
             </p>
         </div>
         <div class="flex gap-3">
-            <a href="?action=main.toggleLang"
-               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-white text-ink border border-line transition-all duration-200 hover:border-ink hover:bg-paper-warm no-underline">
-                #lang.idioma#
-            </a>
             <a href="?action=contactos.lista"
-               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-white text-ink border border-line transition-all duration-200 hover:border-ink hover:bg-paper-warm no-underline">
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-white dark:bg-gray-800 text-ink dark:text-gray-300 border border-line dark:border-gray-700 transition-all duration-200 hover:border-ink dark:hover:border-gray-400 hover:bg-paper-warm dark:hover:bg-gray-700 no-underline">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                     <circle cx="9" cy="7" r="4"/>
@@ -56,19 +52,16 @@
     </div>
 
     <!--- Panel de mensajes --->
-    <div class="bg-white border border-line rounded-2xl overflow-hidden fade-up-delayed">
+    <div class="bg-white dark:bg-gray-800 border border-line dark:border-gray-700 rounded-2xl overflow-hidden fade-up-delayed">
 
         <!--- Toolbar --->
-        <div class="flex items-center justify-between px-6 py-3.5 border-b border-line">
-            <span class="text-xs text-ink-ghost">
-                <strong class="text-accent font-medium">#rc.noLeidos#</strong> #lang.sinLeer# de #arrayLen(rc.mensajes)#
-            </span>
+        <div class="flex items-center justify-end px-6 py-3.5 border-b border-line dark:border-gray-700">
             <input type="text" placeholder="#lang.buscar#"
-                   class="border border-line rounded-md px-3 py-1.5 text-xs text-ink bg-paper w-48 outline-none transition-colors duration-200 focus:border-accent placeholder:text-ink-ghost">
+            class="border border-line dark:border-gray-600 rounded-md px-3 py-1.5 text-xs text-ink dark:text-white bg-paper dark:bg-gray-700 w-48 outline-none transition-colors duration-200 focus:border-accent placeholder:text-ink-ghost dark:placeholder:text-gray-500">
         </div>
 
         <cfif arrayLen(rc.mensajes) EQ 0>
-            <div class="text-center py-16 px-8 text-ink-ghost">
+            <div class="text-center py-16 px-8 text-ink-ghost dark:text-gray-500">
                 <svg class="mx-auto mb-3 opacity-30" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                     <polyline points="22,6 12,13 2,6"/>
@@ -78,26 +71,26 @@
         <cfelse>
             <cfloop array="#rc.mensajes#" item="msg">
                 <a href="?action=main.viewMessage&id=#msg.id#"
-                   class="message-row #IIF(NOT msg.leido, DE('unread'), DE(''))# grid items-center gap-4 px-6 py-4 border-b border-line last:border-b-0 transition-colors duration-150 hover:bg-paper no-underline text-inherit"
+                   class="message-row #IIF(NOT msg.leido, DE('unread'), DE(''))# grid items-center gap-4 px-6 py-4 border-b border-line dark:border-gray-700 last:border-b-0 transition-colors duration-150 hover:bg-paper dark:hover:bg-gray-700 no-underline text-inherit"
                    style="grid-template-columns: 44px 1fr auto;">
 
                     <div class="w-11 h-11 rounded-full flex items-center justify-center text-xs font-medium tracking-wide flex-shrink-0 border
-                        #IIF(NOT msg.leido, DE('bg-accent-soft text-accent border-transparent'), DE('bg-paper-warm text-ink-soft border-line'))#">
+                        #IIF(NOT msg.leido, DE('bg-accent-soft text-accent border-transparent'), DE('bg-paper-warm text-ink-soft border-line dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400'))#">
                         #msg.avatar#
                     </div>
 
                     <div class="min-w-0">
-                        <div class="text-sm mb-0.5 #IIF(NOT msg.leido, DE('font-semibold text-ink'), DE('font-medium text-ink-soft'))#">
+                        <div class="text-sm mb-0.5 #IIF(NOT msg.leido, DE('font-semibold text-ink dark:text-white'), DE('font-medium text-ink-soft dark:text-gray-300'))#">
                             #msg.remitente#
                         </div>
-                        <div class="text-xs mb-0.5 truncate #IIF(NOT msg.leido, DE('text-ink font-medium'), DE('text-ink-soft'))#">
+                        <div class="text-xs mb-0.5 truncate #IIF(NOT msg.leido, DE('text-ink dark:text-gray-200 font-medium'), DE('text-ink-soft dark:text-gray-300'))#">
                             #msg.asunto#
                         </div>
-                        <div class="text-xs text-ink-ghost truncate">#msg.preview#</div>
+                        <div class="text-xs text-ink-ghost dark:text-gray-500 truncate">#msg.preview#</div>
                     </div>
 
                     <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
-                        <span class="text-xs whitespace-nowrap #IIF(NOT msg.leido, DE('text-accent font-medium'), DE('text-ink-ghost'))#">
+                        <span class="text-xs whitespace-nowrap #IIF(NOT msg.leido, DE('text-accent font-medium'), DE('text-ink-ghost dark:text-gray-500'))#">
                             #dateTimeFormat(msg.fecha, "dd/MM/yyyy HH:mm")#
                         </span>
                         <cfif NOT msg.leido>
