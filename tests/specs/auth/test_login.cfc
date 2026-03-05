@@ -2,13 +2,32 @@ component extends="testbox.system.BaseSpec" {
 
     function run() {
 
-        describe("Prueba básica de suma", function() {
+        describe("Login", function() {
+            var auth = new framework.models.services.auth();
+            it("Credenciales correctas", function() {
+                var username = "admin";
+                var password = "1234";
 
-            it("Debe sumar 2 + 2 correctamente", function() {
-                var resultado = 2 + 2;
-                expect( resultado ).toBe( 4 );
+                var resultado = auth.validarCredenciales(username, password);
+                expect(resultado).toBeTrue();
             });
 
+            it("Credenciales Incorrectas", function(){
+                var username = "adminFalso";
+                var password = "1234Falso";
+
+                var resultado = auth.validarCredenciales(username, password);
+                expect(resultado).toBeFalse();
+            })
+
+            it("Credenciales Vacías", function(){
+                var username = "";
+                var password = "";
+
+                var resultado = auth.validarCredenciales(username, password);
+                expect(resultado).toBeFalse();
+            })
+            
         });
 
     }

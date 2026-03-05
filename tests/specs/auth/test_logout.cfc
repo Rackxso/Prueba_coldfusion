@@ -2,11 +2,15 @@ component extends="testbox.system.BaseSpec" {
 
     function run() {
 
-        describe("Prueba básica de suma", function() {
+        describe( "Logout desde el servicio", function() {
+            var auth = new framework.models.services.auth();
+            
+            it( "Debe invalidar la sesion y devolver la URL de login", function() {
+                session.user = "admin";
+                var urlFuncion = auth.logout();
 
-            it("Debe sumar 2 + 2 correctamente", function() {
-                var resultado = 2 + 2;
-                expect( resultado ).toBe( 3 );
+                expect( structKeyExists( session, "user" ) ).toBeFalse();
+                expect( urlFuncion ).toBe( "?action=main.login" );
             });
 
         });

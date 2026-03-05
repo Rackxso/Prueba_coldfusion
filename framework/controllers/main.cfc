@@ -3,7 +3,8 @@ component {
     property name="message"; 
     function login(struct rc) {
         if (structKeyExists(rc, "usuario")) {
-            if (validarCredenciales(rc.usuario, rc.password)) {
+            var auth = new models.services.auth();
+            if (auth.validarCredenciales(rc.usuario, rc.password)) {
                 session.logueado = true;
                 session.usuario = rc.usuario;
                 location(url="?action=main.home", addToken=false);
@@ -13,13 +14,12 @@ component {
         }
     }
 
-    function validarCredenciales(usuario, password) {
-        return usuario == "admin" && password == "1234";
-    }
+    
 
-    function logout(struct rc) {
-        sessionInvalidate();
-        cflocation(url="?action=main.login", addtoken=false);
+    function logout( rc ) {
+        var auth = new framework.models.services.auth();
+        var url = auth.logout();
+        cflocation( url=url, addtoken=false );
     }
     
     function toggleLang(rc) {
