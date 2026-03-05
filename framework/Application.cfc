@@ -1,19 +1,10 @@
 component extends="one" {
     // Version: FW/1 4.3.0
 
-    // copy this to your application root to use as your Application.cfc
-    // or incorporate the logic below into your existing Application.cfc
-
-    // you can provide a specific application name if you want:
     this.name = hash( getBaseTemplatePath() );
-
-    // any other application settings:
     this.sessionManagement = true;
-
-    // set up per-application mappings as needed:
-    // this.mappings[ '/framework' ] = expandPath( '../path/to/framework' );
-    // this.mappings[ '/app' ] expandPath( '../path/to/app' );
     this.mappings["/models"] = expandPath("./models");
+    this.mappings["/views"] = expandPath("./views");
 
     // this.javaSettings = {
     //     loadPaths : [ expandPath("/framework/db/") ],
@@ -28,8 +19,6 @@ component extends="one" {
 
     function _get_framework_one() {
         if ( !structKeyExists( request, '_framework_one' ) ) {
-
-            // create your FW/1 application:
             request._framework_one = new one({
                 base           : "/framework"
             });
@@ -51,14 +40,23 @@ component extends="one" {
         return request._framework_one;
     }
 
-    // delegation of lifecycle methods to FW/1:
+    function setupRequest() {
+        var fw = _get_framework_one();
+        var accion = fw.getAction();
+
+        if (!structKeyExists(session, "logueado") || !session.logueado) {
+            if (accion != "main.login") {
+                fw.redirect("main.login");
+            }
+        }
+    }
+
     function onApplicationStart() {
         return _get_framework_one().onApplicationStart();
     }
     function onError( exception, event ) {
         var fw = _get_framework_one();
 
-        // Guardamos el error en el request scope (disponible en toda la petición)
         request._debug_exception = {
             type       : arguments.exception.type,
             message    : arguments.exception.message,
@@ -76,9 +74,23 @@ component extends="one" {
         return _get_framework_one().onRequestEnd();
     }
     function onRequestStart( targetPath ) {
+        var fw = _get_framework_one();
+    
+    session.lang = session.lang ?: "en";  // ← aquí
+
+    var accion = structKeyExists(url, "action") ? url.action : "main.home";
+
+    if (!structKeyExists(session, "logueado") || !session.logueado) {
+        if (accion != "main.login") {
+            fw.redirect("main.login");
+            return;
+        }
+    }
+
         return _get_framework_one().onRequestStart( targetPath );
     }
     function onSessionStart() {
+        session.lang = "es";
         return _get_framework_one().onSessionStart();
     }
 }
