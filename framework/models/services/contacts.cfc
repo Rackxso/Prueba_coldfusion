@@ -1,17 +1,17 @@
 component {
-    function getAllMessages(){
-        return "All messages";
+    function getAllContacts(){
+        return "All contacts";
     }
-    function getMessage( string id ){
-        return "The message with id #id#";
+    function getContacts( string id ){
+        return "The Contacts with id #id#";
     }
-    function createMessage(){
-        return "Create a new message";
+    function createContacts(){
+        return "Create a new Contacts";
     }
-    function updateMessage( string id ){
-        return "Update the message with id #id#";
+    function updateContacts( string id ){
+        return "Update the Contacts with id #id#";
     }
-    function getMessage( string id ){
-        return "Delete the message with id #id#";
+    function getContacts( string id ){
+        return "Delete the Contacts with id #id#";
     }
 }
