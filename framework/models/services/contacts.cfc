@@ -1,22 +1,17 @@
 component {
-    function getAllContacts(){
-        // Array
-        return "All contacts";
+    public array function getAllContacts(){
+        return ["All", "Contacts"];
     }
-    function getContacts( string id ){
-        // Struct
-        return "The Contacts with id #id#";
+    public struct function getContact( string id ){
+        return { status:200, data:"The Contacts with id #id#" };
     }
-    function createContacts(){
-        // Struct
+    public struct function createContact(){
         return "Create a new Contacts";
     }
-    function updateContacts( string id ){
-        // Struct
+    public struct function updateContact( string id ){
         return "Update the Contacts with id #id#";
     }
-    function deleteContacts( string id ){
-        // Struct
+    public struct function deleteContact( string id ){
         return "Delete the Contacts with id #id#";
     }
 }

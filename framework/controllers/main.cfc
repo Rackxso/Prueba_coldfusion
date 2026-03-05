@@ -56,4 +56,10 @@ component {
     // function viewMessage(rc) {
     //     rc.mensaje = {id: 1, remitente: "prueba"};
     // }
+
+    function test(rc) {
+        var contactService = new models.services.contacts();
+        rc.contacts = contactService.getAllContacts();
+        rc.contact = contactService.getContact(1);
+    }
 }

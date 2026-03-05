@@ -13,7 +13,7 @@ component extends="one" {
         "port": 3306,
         "username": "root",
         "password": "",
-        "database": "test"
+        "database": "mensajesdb"
     }
 }
 
@@ -69,7 +69,7 @@ component extends="one" {
 
     var accion = structKeyExists(url, "action") ? url.action : "main.home";
 
-    var accionesPublicas = ["main.login", "main.toggleLang", "main.toggleTheme", "main.testdb"];
+    var accionesPublicas = ["main.login", "main.toggleLang", "main.toggleTheme", "main.test"];
 
     if (!structKeyExists(session, "logueado") || !session.logueado) {
         if (!arrayFindNoCase(accionesPublicas, accion)) {
