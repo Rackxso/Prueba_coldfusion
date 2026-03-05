@@ -1,17 +1,17 @@
 component {
-    function getAllMessages(){
-        return "All messages";
+    function getAllUsers(){
+        return "All Users";
     }
-    function getMessage( string id ){
-        return "The message with id #id#";
+    function getUser( string id ){
+        return "The User with id #id#";
     }
-    function createMessage(){
-        return "Create a new message";
+    function createUser(){
+        return "Create a new User";
     }
-    function updateMessage( string id ){
-        return "Update the message with id #id#";
+    function updateUser( string id ){
+        return "Update the User with id #id#";
     }
-    function getMessage( string id ){
-        return "Delete the message with id #id#";
+    function getUser( string id ){
+        return "Delete the User with id #id#";
     }
 }
