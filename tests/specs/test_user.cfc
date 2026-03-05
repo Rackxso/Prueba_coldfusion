@@ -2,7 +2,7 @@ component extends="testbox.system.BaseSpec" {
 
     function run(){
 
-        describe("Users", function(){
+        describe("Iniciales", function(){
             var user = new framework.models.services.users();
             it("Devuelve las iniciales de un usuario con varias palabras en su usuario", function(){
                 var usuario = "Maria Jose";
