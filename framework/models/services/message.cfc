@@ -1,8 +1,14 @@
 component {
     variables.mensajes = [
-        {id: 1, remitente: "Carlos Méndez", asunto: "Reunión de equipo", 
-        mensaje: "Hola, quería confirmar la reunión del viernes a las 10am. Sé que todos tenemos agendas muy apretadas esta semana, pero creo que es importante que nos juntemos para revisar el avance del proyecto y coordinar los próximos pasos. El orden del día incluye una revisión del estado actual de las tareas, una puesta en común sobre los bloqueos que ha encontrado cada miembro del equipo y una planificación detallada de los entregables de la próxima quincena. Si alguien no puede asistir en ese horario, por favor que me lo haga saber antes del jueves para intentar buscar una alternativa. También quería comentar que el cliente ha pedido una demo preliminar para finales de mes, así que necesitamos asegurarnos de que la parte visual esté presentable. Por favor, revisad vuestras tareas asignadas y venid con un resumen del estado. Gracias a todos por el esfuerzo.",
-        fecha: now(), leido: false, avatar: "CM", chat: 1},
+        {
+            id: 1, 
+            remitente: "Carlos Méndez", 
+            asunto: "Reunión de equipo",
+            mensaje: "Hola, quería confirmar la reunión del viernes a las 10am. Sé que todos tenemos agendas muy apretadas esta semana, pero creo que es importante que nos juntemos para revisar el avance del proyecto y coordinar los próximos pasos. El orden del día incluye una revisión del estado actual de las tareas, una puesta en común sobre los bloqueos que ha encontrado cada miembro del equipo y una planificación detallada de los entregables de la próxima quincena. Si alguien no puede asistir en ese horario, por favor que me lo haga saber antes del jueves para intentar buscar una alternativa. También quería comentar que el cliente ha pedido una demo preliminar para finales de mes, así que necesitamos asegurarnos de que la parte visual esté presentable. Por favor, revisad vuestras tareas asignadas y venid con un resumen del estado. Gracias a todos por el esfuerzo.",
+            fecha: now(), 
+            leido: false, 
+            avatar: "CM", 
+            chat: 1},
         {id: 2, remitente: "Ana Torres", asunto: "Informe mensual adjunto", 
         mensaje: "Te envío el informe correspondiente al mes de febrero para tu revisión. En él encontrarás un resumen ejecutivo con los principales indicadores de rendimiento, el desglose por departamentos y una comparativa respecto al mes anterior. Los resultados generales han sido positivos, especialmente en el área de ventas, donde hemos superado el objetivo en un doce por ciento. Sin embargo, el área de soporte muestra una ligera bajada en la satisfacción del cliente que conviene analizar. He incluido también una sección de recomendaciones con tres acciones concretas que el equipo directivo podría considerar para el próximo trimestre. Si tienes alguna pregunta sobre la metodología utilizada o quieres que amplíe algún punto en concreto, no dudes en decírmelo. Quedo a tu disposición para una reunión de seguimiento cuando lo consideres oportuno. Un saludo.",
         fecha: dateAdd("n", -86, now()), leido: false, avatar: "AT", chat: 2},

@@ -23,19 +23,21 @@ component {
     }
     
     function toggleLang(rc) {
-        session.lang = (session.lang == "es") ? "en" : "es";
+        var toggle = new models.services.settings();
+        session.lang = toggle.toggleLang(session.lang);
         var returnAction = structKeyExists(rc, "returnAction") ? rc.returnAction : "main.home";
         location(url="?action=#returnAction#", addToken=false);
     }
 
     function toggleTheme(rc) {
-        session.theme = (session.theme == "light") ? "dark" : "light";
+        var toggle = new models.services.settings();
+        session.theme = toggle.toggleTheme(session.theme);
         var returnAction = structKeyExists(rc, "returnAction") ? rc.returnAction : "main.home";
         location(url="?action=#returnAction#", addToken=false);
     }
     function testdb(rc) {
     // vacía, FW/1 solo necesita que exista
-}
+    }
     
 
     function home(rc) {
