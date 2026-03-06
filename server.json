@@ -1,6 +1,9 @@
 {
     "web":{
-        "webroot":"web"
+        "webroot":"web",
+        "http":{
+            "port":"8080"
+        }
     },
     "name":"PruebaMensajes"
 }
