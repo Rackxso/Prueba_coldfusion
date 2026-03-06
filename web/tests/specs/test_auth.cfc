@@ -3,7 +3,7 @@ component extends="testbox.system.BaseSpec" {
     function run() {
 
         describe("Login", function() {
-            var auth = new framework.models.services.auth();
+            var auth = new app.models.services.auth();
             it("Credenciales correctas", function() {
                 var username = "admin";
                 var password = "1234";
@@ -31,7 +31,7 @@ component extends="testbox.system.BaseSpec" {
         });
 
         describe( "Logout", function() {
-            var auth = new framework.models.services.auth();
+            var auth = new app.models.services.auth();
             
             it( "Debe invalidar la sesion y devolver la URL de login", function() {
                 session.user = "admin";

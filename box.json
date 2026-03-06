@@ -1,10 +1,11 @@
 {
-    "dependencies":{
-        "fw1":"^4.3.0",
-        "testbox":"^6.5.0+18"
+    "name": "PruebaMensajes",
+    "dependencies": {
+        "fw1": "^3.5.0",
+        "testbox": "^5.0.0"
     },
-    "installPaths":{
-        "fw1":"framework/",
-        "testbox":"testbox/"
+    "installPaths": {
+        "fw1": "web/framework/",
+        "testbox": "web/testbox/"
     }
 }

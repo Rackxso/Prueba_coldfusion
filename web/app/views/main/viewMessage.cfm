@@ -1,4 +1,4 @@
-<cfinclude template="/views/lang/#session.lang#.cfm">
+<cfinclude template="/app/views/lang/#session.lang#.cfm">
 
 <style>
     @keyframes fadeUp {

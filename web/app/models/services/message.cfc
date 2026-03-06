@@ -39,7 +39,7 @@ component {
             item.preview = truncate(m.mensaje);
             arrayAppend(result, item);
         }
-        return result;
+        return { "status": 200, "data": result };
     }
 
     function getMessageArr(numeric id) {
@@ -81,7 +81,7 @@ component {
     function updateMessage( string id ){
         return "Update the message with id #id#";
     }
-    function getMessage( string id ){
-        return "Delete the message with id #id#";
-    }
+    function deleteMessage( string id ){
+    return "Delete the message with id #id#";
+}
 }

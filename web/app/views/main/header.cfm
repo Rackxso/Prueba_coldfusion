@@ -1,4 +1,4 @@
-<cfinclude template="/views/lang/#session.lang#.cfm">
+<cfinclude template="/app/views/lang/#session.lang#.cfm">
 <cfoutput>
 <header class="bg-white dark:bg-gray-800 border-b border-line dark:border-gray-700 px-8 flex items-center justify-between h-16 sticky top-0 z-50">
     <div class="font-display text-2xl tracking-tight text-ink dark:text-white">

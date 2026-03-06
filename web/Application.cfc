@@ -1,0 +1,32 @@
+component extends="framework.one" {
+
+    this.name = "PruebaMensajes";
+    this.sessionManagement = true;
+    this.sessionTimeout = createTimeSpan(0, 1, 0, 0);
+
+    this.mappings = {
+        "/app"       : expandPath( "./app" ),
+        "/framework" : expandPath( "./framework" )
+    };
+
+    variables.framework = {
+        action         : "action",
+        defaultSection : "main",
+        defaultItem    : "default",
+        controllersFolder : "app/controllers",
+        layoutsFolder     : "app/layouts",
+        viewsFolder       : "app/views",
+        baseURL        : "rewrite"
+    };
+
+    function onSessionStart() {
+        session.lang  = "es";
+        session.theme = "light";
+    }
+
+    function onError( exception, eventName ) {
+        writeDump( exception );
+        abort;
+    }
+
+}

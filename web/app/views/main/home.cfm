@@ -1,4 +1,11 @@
-<cfinclude template="/views/lang/#session.lang#.cfm">
+<cftry>
+    <cfinclude template="/app/views/lang/#session.lang#.cfm">
+    <cfcatch>
+        <cfdump var="#cfcatch#">
+    </cfcatch>
+</cftry>
+
+<cfinclude template="/app/views/lang/#session.lang#.cfm">
 
 <style>
     @keyframes fadeUp {
