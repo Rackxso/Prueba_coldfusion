@@ -4,6 +4,19 @@ component extends="framework.one" {
     this.sessionManagement = true;
     this.sessionTimeout = createTimeSpan(0, 1, 0, 0);
 
+    this.datasources = {
+        "app": {
+            "type": "mysql",
+            "host": "127.0.0.1",
+            "port": 3306,
+            "username": "root",
+            "password": "",
+            "database": "mensajesdb"
+        }
+    }
+
+    this.datasource = "app";
+
     this.mappings = {
         "/app"       : expandPath( "./app" ),
         "/framework" : expandPath( "./framework" )
