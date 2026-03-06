@@ -42,38 +42,19 @@ component {
         return { "status": 200, "data": result };
     }
 
-    function getMessageArr(numeric id) {
-        return variables.mensajes[id];
+    function getMessageArr( numeric id ) {
+        for ( var m in variables.mensajes ) {
+            if ( m.id == id ) return { "status": 200, "data": m };
+        }
+        return { "status": 404, "error": "Mensaje no encontrado" };
     }
     function getAllMessages(){
-        var dbPath = expandPath("/db/miAppDB.db");
         var resultado = "";
-
-        queryExecute(
-            "SELECT 
-                m.id,
-                m.chat_id,
-                m.remitente,
-                m.asunto,
-                m.preview,
-                m.fecha,
-                m.leido,
-                m.avatar
-            FROM mensajes m
-            ORDER BY m.fecha DESC",
-            [],
-            {
-                datasource = {
-                    class = "org.sqlite.JDBC",
-                    connectionString = "jdbc:sqlite:" & dbPath
-                }
-            }
-        );
-        
         return resultado;
     }
     function getMessage( string id ){
-        return mensajes[id];
+        var resultado = "";
+        return resultado;
     }
     function createMessage(){
         return "Create a new message";
@@ -82,6 +63,6 @@ component {
         return "Update the message with id #id#";
     }
     function deleteMessage( string id ){
-    return "Delete the message with id #id#";
-}
+        return "Delete the message with id #id#";
+    }
 }

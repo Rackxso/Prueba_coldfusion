@@ -1,32 +1,18 @@
-component extends="framework.one" {
+component {
 
-    this.name = "PruebaMensajes";
+    this.name = "PruebaMensajesTests";
     this.sessionManagement = true;
-    this.sessionTimeout = createTimeSpan(0, 1, 0, 0);
+    this.sessionTimeout = createTimeSpan(0, 0, 30, 0);
 
     this.mappings = {
-        "/app"       : expandPath( "./app" ),
-        "/framework" : expandPath( "./framework" )
-    };
-
-    variables.framework = {
-        action         : "action",
-        defaultSection : "main",
-        defaultItem    : "default",
-        controllersFolder : "app/controllers",
-        layoutsFolder     : "app/layouts",
-        viewsFolder       : "app/views",
-        baseURL        : "rewrite"
+        "/tests"   : expandPath( "./" ),
+        "/app"     : expandPath( "../app" ),
+        "/testbox" : expandPath( "../testbox" )
     };
 
     function onSessionStart() {
         session.lang  = "es";
         session.theme = "light";
-    }
-
-    function onError( exception, eventName ) {
-        writeDump( exception );
-        abort;
     }
 
 }

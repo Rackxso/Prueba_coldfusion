@@ -1,29 +1,43 @@
 component extends="testbox.system.BaseSpec" {
 
-    function run () {
-        var setting = new framework.models.services.settings();
+    function run() {
+
         describe("Idioma", function(){
-            
-            it("Cambia de idioma entre espaniol e ingles", function(){
-                var resultado = setting.toggleLang("es");
-                expect(resultado).toBe("en");
+
+            var setting = "";
+
+            beforeEach(function(){
+                setting = new app.models.services.settings();
             });
 
-            it("Cambia de idioma entre ingles y espaniol ", function(){
+            it("Cambia de idioma entre español e inglés", function(){
+                var resultado = setting.toggleLang("es");
+                expect( resultado ).toBe("en");
+            });
+
+            it("Cambia de idioma entre inglés y español", function(){
                 var resultado = setting.toggleLang("en");
-                expect(resultado).toBe("es");
+                expect( resultado ).toBe("es");
             });
         });
 
         describe("Tema", function(){
+
+            var setting = "";
+
+            beforeEach(function(){
+                setting = new app.models.services.settings();
+            });
+
             it("Cambia el tema de claro a oscuro", function(){
                 var resultado = setting.toggleTheme("light");
-                expect(resultado).toBe("dark");
+                expect( resultado ).toBe("dark");
             });
+
             it("Cambia el tema de oscuro a claro", function(){
                 var resultado = setting.toggleTheme("dark");
-                expect(resultado).toBe("light");
+                expect( resultado ).toBe("light");
             });
-        })
+        });
     }
 }

@@ -31,6 +31,7 @@ component extends="testbox.system.BaseSpec" {
         });
 
         describe( "Logout", function() {
+
             var auth = new app.models.services.auth();
             
             it( "Debe invalidar la sesion y devolver la URL de login", function() {
