@@ -7,7 +7,7 @@ component extends="testbox.system.BaseSpec" {
             var msg = "";
 
             beforeEach(function(){
-                msg = new app.models.services.message();
+                msg = new app.models.services.messages();
             });
 
             it("Estructura de respuesta correcta", function(){
@@ -40,7 +40,7 @@ component extends="testbox.system.BaseSpec" {
             var msg = "";
 
             beforeEach(function(){
-                msg = new app.models.services.message();
+                msg = new app.models.services.messages();
             });
 
             it("Estructura de respuesta correcta", function(){
@@ -73,7 +73,7 @@ component extends="testbox.system.BaseSpec" {
             var msg = "";
 
             beforeEach(function(){
-                msg = new app.models.services.message();
+                msg = new app.models.services.messages();
             });
 
             afterEach(function(){
@@ -130,7 +130,7 @@ component extends="testbox.system.BaseSpec" {
             var msg = "";
 
             beforeEach(function(){
-                msg = new app.models.services.message();
+                msg = new app.models.services.messages();
             });
 
             afterEach(function(){

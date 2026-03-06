@@ -11,6 +11,8 @@ component {
 
     function logout() {
         sessionInvalidate();
+        session.lang="en";
+        session.theme="light";
         return "?action=main.login";
     }
 }
