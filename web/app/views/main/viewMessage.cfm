@@ -64,12 +64,12 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
-                    <cfif NOT rc.mensaje.leido>
+                    <!---<cfif NOT rc.mensaje.leido>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-accent bg-accent-soft px-2.5 py-1 rounded-full">
                             <div class="w-1.5 h-1.5 rounded-full bg-accent"></div>
                             #lang.sinLeer#
                         </span>
-                    </cfif>
+                    </cfif>--->
                     <span class="text-xs text-ink-ghost dark:text-gray-400">#dateTimeFormat(rc.mensaje.fecha, "dd/MM/yyyy HH:mm")#</span>
                 </div>
             </div>
