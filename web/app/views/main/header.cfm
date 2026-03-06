@@ -6,10 +6,7 @@
     </div>
     <div class="flex items-center gap-3 text-sm text-ink-soft dark:text-gray-400">
         <cfif structKeyExists(session, "idUser")>
-            <cfquery name = "getUserNick">
-                Select Nickname from user where IDUser = <cfqueryparam value="#session.idUser#">;
-            </cfquery>
-            <span class="text-ink dark:text-gray-300">#getUserNick.Nickname#</span>
+            <span class="text-ink dark:text-gray-300">#rc.userNickname#</span>
 
             <!--- Menú ajustes --->
             <div class="relative" id="settingsMenu">

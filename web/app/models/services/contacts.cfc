@@ -2,7 +2,7 @@ component {
     public struct function getAllContacts(){
         var statusCode = 200;
         var contacts = queryExecute("SELECT * FROM contact"); 
-        if(contacts.recordCount === 0){
+        if(contacts.recordCount == 0){
             statusCode = 203;
         }
         return { status: statusCode, data: contacts };
@@ -22,7 +22,7 @@ component {
             "SELECT * FROM contact WHERE idUser = :id", 
             {id:idUser}
         ); 
-        if(contacts.recordCount === 0){
+        if(contacts.recordCount == 0){
             statusCode = 203;
         }
         return { status: statusCode, data: contacts };
@@ -59,7 +59,7 @@ component {
             "SELECT * FROM contact WHERE idUser = :idUser AND idContact = :idContact",
             { idUser: idUser, idContact: idContact }
         );
-        if( exists.recordCount === 0 ){
+        if( exists.recordCount == 0 ){
             return { status: 404, data: "El contacto no existe" };
         }
         queryExecute(
@@ -75,7 +75,7 @@ component {
             "SELECT * FROM contact WHERE idUser = :idUser AND idContact = :idContact",
             { idUser: idUser, idContact: arguments.idContact }
         );
-        if( exists.recordCount === 0 ){
+        if( exists.recordCount == 0 ){
             return { status: 404, data: "El contacto no existe" };
         }
         queryExecute(

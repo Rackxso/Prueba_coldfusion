@@ -35,9 +35,10 @@ component {
 
     function home(struct rc) {
         var messageService = new app.models.services.message();
+        var userService = new app.models.services.users();
         var resultado = messageService.getAllMessagesArr();
         rc.mensajes = resultado.data;
-
+        rc.userNickname = userService.getCurrentUser().data.Nickname; 
         rc.noLeidos = 0;
         for (var m in rc.mensajes) {
             if ( !m.leido ) rc.noLeidos++;
