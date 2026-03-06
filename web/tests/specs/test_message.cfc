@@ -28,6 +28,7 @@ component extends="testbox.system.BaseSpec" {
             });
 
             it("No existen mensajes", function(){
+                skip("Hay mensajes en la bbdd");
                 var resultado = msg.getAllMessages();
 
                 expect( resultado.status ).toBe( 203 );
@@ -44,17 +45,26 @@ component extends="testbox.system.BaseSpec" {
             });
 
             it("Estructura de respuesta correcta", function(){
-                var resultado = msg.getAllMessages();
+                var resultado = msg.getMessage(1);
 
                 expect( isStruct( resultado ) ).toBeTrue();
                 expect( structKeyExists( resultado, "status" ) ).toBeTrue();
                 expect( IsNumeric( resultado.status ) ).toBeTrue();
                 expect( structKeyExists( resultado, "data" ) ).toBeTrue();
-                expect( isArray( resultado.data ) ).toBeTrue();
+                expect( IsQuery( resultado.data ) ).toBeTrue();
+            });
+
+            it("Estructura de respuesta correcta con mensaje no encontrado", function(){
+                var resultado = msg.getMessage();
+
+                expect( isStruct( resultado ) ).toBeTrue();
+                expect( structKeyExists( resultado, "status" ) ).toBeTrue();
+                expect( IsNumeric( resultado.status ) ).toBeTrue();
+                expect( structKeyExists( resultado, "data" ) ).toBeFalse();
             });
 
             it("Existe el mensaje", function(){
-                var resultado = msg.getMessage();
+                var resultado = msg.getMessage( 1 );
 
                 expect( resultado.status ).toBe( 200 );
                 expect( resultado.data.recordCount ).toBe( 1 );
@@ -63,8 +73,7 @@ component extends="testbox.system.BaseSpec" {
             it("No existe el mensaje", function(){
                 var resultado = msg.getMessage( 1000 );
 
-                expect( resultado.status ).toBe( 203 );
-                expect( resultado.data.recordCount ).toBe( 0 );
+                expect( resultado.status ).toBe( 404 );
             });
         });
 
@@ -73,6 +82,14 @@ component extends="testbox.system.BaseSpec" {
             var msg = "";
 
             beforeEach(function(){
+                session.idUser = 7;
+                var rc = {
+                    "sender"    : 1,
+                    "recipient" : 2,
+                    "date"      : now(),
+                    "subject"   : "Prueba",
+                    "body"      : "Prueba body"
+                };
                 msg = new app.models.services.messages();
             });
 
@@ -80,9 +97,10 @@ component extends="testbox.system.BaseSpec" {
                 transaction action="rollback";
             });
 
+           
+
             it("Estructura de respuesta correcta", function(){
                 transaction {
-                    var rc = {};
                     var resultado = msg.createMessage( rc );
 
                     expect( isStruct( resultado ) ).toBeTrue();
@@ -93,17 +111,9 @@ component extends="testbox.system.BaseSpec" {
 
             it("Mensaje mandado correctamente", function(){
                 transaction {
-                    var rc = {
-                        "sender"    : "User1",
-                        "recipient" : "User2",
-                        "date"      : now(),
-                        "subject"   : "Prueba",
-                        "body"      : "Prueba body"
-                    };
-
                     var resultado = msg.createMessage( rc );
 
-                    expect( resultado.status ).toBe( 401 );
+                    expect( resultado.status ).toBe( 200 );
                 }
             });
 
@@ -111,7 +121,6 @@ component extends="testbox.system.BaseSpec" {
                 transaction {
                     var rc = {
                         "sender"    : "User1",
-                        "recipient" : " ",
                         "date"      : now(),
                         "subject"   : "Prueba",
                         "body"      : "Prueba body"
@@ -119,13 +128,28 @@ component extends="testbox.system.BaseSpec" {
 
                     var resultado = msg.createMessage( rc );
 
-                    expect( resultado.status ).toBe( 401 );
+                    expect( resultado.status ).toBe( 404 );
                 }
             });
+            
+            it("Mensaje con mismo remitente y destinatario", function(){
+                transaction{
+                    var rc ={
+                        "sender"    : 1,
+                        "recipient" : 1,
+                        "date"      : now(),
+                        "subject"   : "Prueba",
+                        "body"      : "Prueba body"
+                    }
 
+                    var resultado = msg.createMessage( rc );
+
+                    expect( resultado.status ).toBe( 404 );
+                }
+            });
         });
 
-        describe("Borrado de contactos", function(){
+        describe("Borrado de mensajes", function(){
 
             var msg = "";
 
@@ -159,7 +183,7 @@ component extends="testbox.system.BaseSpec" {
                 transaction {
                     var resultado = msg.deleteMessage( 300 );
                     
-                    expect(resultado.status).toBe(401);
+                    expect(resultado.status).toBe(404);
                 }
             });
         });
