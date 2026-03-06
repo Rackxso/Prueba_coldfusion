@@ -3,9 +3,9 @@ component {
     function login(struct rc) {
         if ( structKeyExists( rc, "usuario" ) ) {
             var auth = new app.models.services.auth();
-            if ( auth.validarCredenciales( rc.usuario, rc.password ) ) {
-                session.logueado = true;
-                session.usuario  = rc.usuario;
+            var loginValido = auth.login( rc.usuario, rc.password );
+            if ( loginValido.estado ) {
+                session.idUser  = loginValido.id;
                 location( url="?action=main.home", addToken=false );
             } else {
                 rc.error = "Usuario o contraseña incorrectos";
@@ -20,18 +20,18 @@ component {
     }
 
     function toggleLang(struct rc) {
-    var toggle = new app.models.services.settings();
-    session.lang = toggle.toggleLang( session.lang );
-    var returnTo = structKeyExists( rc, "returnAction" ) ? rc.returnAction : "main.home";
-    location( url="?action=#returnTo#", addToken=false );
-}
+        var toggle = new app.models.services.settings();
+        session.lang = toggle.toggleLang( session.lang );
+        var returnTo = structKeyExists( rc, "returnAction" ) ? rc.returnAction : "main.home";
+        location( url="?action=#returnTo#", addToken=false );
+    }
 
-function toggleTheme(struct rc) {
-    var toggle = new app.models.services.settings();
-    session.theme = toggle.toggleTheme( session.theme );
-    var returnTo = structKeyExists( rc, "returnAction" ) ? rc.returnAction : "main.home";
-    location( url="?action=#returnTo#", addToken=false );
-}
+    function toggleTheme(struct rc) {
+        var toggle = new app.models.services.settings();
+        session.theme = toggle.toggleTheme( session.theme );
+        var returnTo = structKeyExists( rc, "returnAction" ) ? rc.returnAction : "main.home";
+        location( url="?action=#returnTo#", addToken=false );
+    }
 
     function home(struct rc) {
         var messageService = new app.models.services.message();
@@ -51,8 +51,6 @@ function toggleTheme(struct rc) {
 
     function test(struct rc) {
         var contactService = new app.models.services.contacts();
-        rc.contacts = contactService.getAllContacts();
-        rc.contact  = contactService.getContact( 1 );
     }
 
     function error( struct rc ) {
