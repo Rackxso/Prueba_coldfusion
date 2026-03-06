@@ -2,11 +2,14 @@ component extends="testbox.system.BaseSpec" {
 
     function run() {
 
+        // Credenciales correctas:
+        // 7 | pedro     | pass4444 | pedro@email.com
+
         describe("Login", function() {
             var auth = new app.models.services.auth();
 
             it("Estructura de respuesta correcta", function(){
-                var resultado = auth.validarCredenciales("prueba", "prueba");
+                var resultado = auth.login("prueba", "prueba");
 
                 expect(isStruct(resultado)).toBeTrue();
                 expect( structKeyExists(resultado, "estado")).toBeTrue();
@@ -16,19 +19,19 @@ component extends="testbox.system.BaseSpec" {
             });
 
             it("Credenciales correctas", function() {
-                var username = "admin";
-                var password = "1234";
+                var username = "pedro@email.com";
+                var password = "pass4444";
 
-                var resultado = auth.validarCredenciales(username, password);
+                var resultado = auth.login(username, password);
                 expect(resultado.estado).toBeTrue();
-                expect(resultado.id).toBe(1);
+                expect(resultado.id).toBeGT(0);
             });
 
             it("Credenciales Incorrectas", function(){
                 var username = "adminFalso";
                 var password = "1234Falso";
 
-                var resultado = auth.validarCredenciales(username, password);
+                var resultado = auth.login(username, password);
                 expect(resultado.estado).toBeFalse();
                 expect(resultado.id).toBe(-1);
             })
@@ -37,7 +40,7 @@ component extends="testbox.system.BaseSpec" {
                 var username = "";
                 var password = "";
 
-                var resultado = auth.validarCredenciales(username, password);
+                var resultado = auth.login(username, password);
                 expect(resultado.estado).toBeFalse();
                 expect(resultado.id).toBe(-1);
             })

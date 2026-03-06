@@ -2,6 +2,19 @@ component extends="testbox.system.BaseSpec" {
 
     function run(){
 
+        describe("Mostrar todos los usuarios", function(){
+
+            var user = "";
+
+            beforeEach(function(){
+                user = new app.models.services.users();
+            });
+
+            it("Estructura de respuesta correcta", function(){
+                
+            });
+        });
+
         describe("Iniciales", function(){
 
             var user = "";

@@ -1,7 +1,7 @@
 component {
     function login(inputEmail, inputPassword) {
         var queryId = queryExecute("select IDUser from user where email = :email and password = :password", {email:inputEmail, password:inputPassword});
-        if(queryId.recordCount === 0){
+        if(queryId.recordCount == 0){
             return { estado:false, id:-1 };
         }
         else {

@@ -162,7 +162,6 @@ component extends="testbox.system.BaseSpec" {
                     expect(resultado.status).toBe(401);
                 }
             });
-
         });
     }
 }
