@@ -44,13 +44,13 @@ component {
             { idUser: idUser, idContact: idContact }
         );
         if( exists.recordCount > 0 ){
-            return { status: 409, data: "El contacto ya existe" };
+            return { status: 409};
         }
         queryExecute(
             "INSERT INTO contact (idUser, idContact) VALUES (:idUser, :idContact)",
             { idUser: idUser, idContact: idContact }
         );
-        return { status: statusCode, data: "Contacto creado correctamente" };
+        return { status: statusCode};
     }
     public struct function updateContact( string idContact, string newIdContact ){
         var statusCode = 200;
@@ -60,13 +60,13 @@ component {
             { idUser: idUser, idContact: idContact }
         );
         if( exists.recordCount == 0 ){
-            return { status: 404, data: "El contacto no existe" };
+            return { status: 404};
         }
         queryExecute(
             "UPDATE contact SET idContact = :newIdContact WHERE idUser = :idUser AND idContact = :idContact",
             { idUser: idUser, idContact: idContact, newIdContact: newIdContact }
         );
-        return { status: statusCode, data: "Contacto actualizado correctamente" };
+        return { status: statusCode};
     }
     public struct function deleteContact( string idContact ){
         var statusCode = 200;
@@ -76,12 +76,12 @@ component {
             { idUser: idUser, idContact: arguments.idContact }
         );
         if( exists.recordCount == 0 ){
-            return { status: 404, data: "El contacto no existe" };
+            return { status: 404};
         }
         queryExecute(
             "DELETE FROM contact WHERE idUser = :idUser AND idContact = :idContact",
             { idUser: idUser, idContact: arguments.idContact }
         );
-        return { status: statusCode, data: "Contacto eliminado correctamente" };
+        return { status: statusCode};
     }
 }

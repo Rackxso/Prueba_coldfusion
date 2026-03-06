@@ -1,7 +1,7 @@
 component {
     public struct function getAllUsers(){
         var statusCode = 200;
-        var users = queryExecute("SELECT * FROM user");
+        var users = queryExecute("SELECT IDUser, Nickname, Email FROM user");
         if(users.recordCount == 0){
             statusCode = 203;
         }
@@ -11,42 +11,42 @@ component {
     public struct function getUser( string id ){
         var statusCode = 200;
         var user = queryExecute(
-            "SELECT * FROM user WHERE IDUser = :id",
+            "SELECT IDUser, Nickname, Email FROM user WHERE IDUser = :id",
             { id: id }
         );
         if(user.recordCount == 0){
-            return { status: 404, data: "El usuario no existe" };
+            return { status: 404};
         }
         return { status: statusCode, data: user };
     }
 
-    public struct function getCurrentUser(){
+    public struct function getCurrentUserNickname(){
         var statusCode = 200;
         var idUser = session.idUser;
         var user = queryExecute(
-            "SELECT * FROM user WHERE IDUser = :id",
+            "SELECT Nickname FROM user WHERE IDUser = :id",
             { id: idUser }
         );
         if(user.recordCount == 0){
-            return { status: 404, data: "El usuario no existe" };
+            return { status: 404};
         }
         return { status: statusCode, data: user };
     }
 
-    public struct function createUser( string nickname, string password, string email ){
+    public struct function createUser( struct rc ){
         var statusCode = 200;
         var exists = queryExecute(
             "SELECT * FROM user WHERE Email = :email",
-            { email: email }
+            { email: rc.email }
         );
         if(exists.recordCount > 0){
-            return { status: 409, data: "El email ya está en uso" };
+            return { status: 409};
         }
         queryExecute(
             "INSERT INTO user (Nickname, Password, Email) VALUES (:nickname, :password, :email)",
-            { nickname: nickname, password: password, email: email }
+            { nickname: rc.nickname, password: rc.password, email: rc.email }
         );
-        return { status: statusCode, data: "Usuario creado correctamente" };
+        return { status: statusCode};
     }
 
     public struct function updateUser( string nickname, string email ){
@@ -57,13 +57,13 @@ component {
             { id: idUser }
         );
         if(exists.recordCount == 0){
-            return { status: 404, data: "El usuario no existe" };
+            return { status: 404};
         }
         queryExecute(
             "UPDATE user SET Nickname = :nickname, Email = :email WHERE IDUser = :id",
             { nickname: nickname, email: email, id: idUser }
         );
-        return { status: statusCode, data: "Usuario actualizado correctamente" };
+        return { status: statusCode};
     }
 
     public struct function updatePassword( string currentPassword, string newPassword ){
@@ -74,13 +74,13 @@ component {
             { id: idUser, password: currentPassword }
         );
         if(user.recordCount == 0){
-            return { status: 401, data: "Contraseña actual incorrecta" };
+            return { status: 401};
         }
         queryExecute(
             "UPDATE user SET Password = :newPassword WHERE IDUser = :id",
             { newPassword: newPassword, id: idUser }
         );
-        return { status: statusCode, data: "Contraseña actualizada correctamente" };
+        return { status: statusCode};
     }
 
     public struct function deleteUser(){
@@ -91,13 +91,13 @@ component {
             { id: idUser }
         );
         if(exists.recordCount == 0){
-            return { status: 404, data: "El usuario no existe" };
+            return { status: 404};
         }
         queryExecute(
             "DELETE FROM user WHERE IDUser = :id",
             { id: idUser }
         );
-        return { status: statusCode, data: "Usuario eliminado correctamente" };
+        return { status: statusCode};
     }
 
     public string function getInitials( string nombre ){

@@ -34,20 +34,19 @@ component {
     }
 
     function home(struct rc) {
-        var messageService = new app.models.services.message();
+        var messageService = new app.models.services.messages();
+        rc.mensajes = messageService.getAllMessagesFromUser().data;
+        rc.noLeidos = messageService.getUnreadCount().data;
+        rc.messageService = messageService;
+
         var userService = new app.models.services.users();
-        var resultado = messageService.getAllMessagesArr();
-        rc.mensajes = resultado.data;
-        rc.userNickname = userService.getCurrentUser().data.Nickname; 
-        rc.noLeidos = 0;
-        for (var m in rc.mensajes) {
-            if ( !m.leido ) rc.noLeidos++;
-        }
+        rc.userNickname = userService.getCurrentUserNickname().data.Nickname; 
+        rc.userService = userService;
     }
 
     function viewMessage(struct rc) {
-        var messageService = new app.models.services.message();
-        var resultado = messageService.getMessageArr( rc.id );
+        var messageService = new app.models.services.messages();
+        var resultado = messageService.getMessageFromUser( rc.id );
         rc.mensaje = resultado.data;
     }
 
