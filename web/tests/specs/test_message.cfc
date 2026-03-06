@@ -35,7 +35,7 @@ component extends="testbox.system.BaseSpec" {
             });
         });
 
-        describe("Carga de un único mensaje", function(){
+        describe("Carga de un unico mensaje", function(){
 
             var msg = "";
 
@@ -76,15 +76,93 @@ component extends="testbox.system.BaseSpec" {
                 msg = new app.models.services.message();
             });
 
-            it("Estructura de respuesta correcta", function(){
-                
-
-                expect( isStruct( resultado ) ).toBeTrue();
-                expect( structKeyExists( resultado, "status" ) ).toBeTrue();
-                expect( IsNumeric( resultado.status ) ).toBeTrue();
-                expect( structKeyExists( resultado, "data" ) ).toBeTrue();
-                expect( isArray( resultado.data ) ).toBeTrue();
+            afterEach(function(){
+                transaction action="rollback";
             });
+
+            it("Estructura de respuesta correcta", function(){
+                transaction {
+                    var rc = {};
+                    var resultado = msg.createMessage( rc );
+
+                    expect( isStruct( resultado ) ).toBeTrue();
+                    expect( structKeyExists( resultado, "status" ) ).toBeTrue();
+                    expect( IsNumeric( resultado.status ) ).toBeTrue();
+                }
+            });
+
+            it("Mensaje mandado correctamente", function(){
+                transaction {
+                    var rc = {
+                        "sender"    : "User1",
+                        "recipient" : "User2",
+                        "date"      : now(),
+                        "subject"   : "Prueba",
+                        "body"      : "Prueba body"
+                    };
+
+                    var resultado = msg.createMessage( rc );
+
+                    expect( resultado.status ).toBe( 401 );
+                }
+            });
+
+            it("Mensaje con campos vacíos", function(){
+                transaction {
+                    var rc = {
+                        "sender"    : "User1",
+                        "recipient" : " ",
+                        "date"      : now(),
+                        "subject"   : "Prueba",
+                        "body"      : "Prueba body"
+                    };
+
+                    var resultado = msg.createMessage( rc );
+
+                    expect( resultado.status ).toBe( 401 );
+                }
+            });
+
+        });
+
+        describe("Borrado de contactos", function(){
+
+            var msg = "";
+
+            beforeEach(function(){
+                msg = new app.models.services.message();
+            });
+
+            afterEach(function(){
+                transaction action="rollback";
+            });
+
+            it("Estructura de la respuesta correcta", function(){
+                transaction {
+                    var resultado = msg.deleteMessage( 0 );
+
+                    expect( isStruct( resultado ) ).toBeTrue();
+                    expect( structKeyExists( resultado, "status" ) ).toBeTrue();
+                    expect( IsNumeric( resultado.status ) ).toBeTrue();
+                }
+            });
+
+            it("Borrado correcto del mensaje", function(){
+                transaction {
+                    var resultado = msg.deleteMessage( 2 );
+
+                    expect(resultado.status).toBe(201);
+                }
+            });
+
+            it("Mensaje no encontrado", function(){
+                transaction {
+                    var resultado = msg.deleteMessage( 300 );
+                    
+                    expect(resultado.status).toBe(401);
+                }
+            });
+
         });
     }
 }

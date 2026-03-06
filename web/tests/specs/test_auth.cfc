@@ -4,12 +4,24 @@ component extends="testbox.system.BaseSpec" {
 
         describe("Login", function() {
             var auth = new app.models.services.auth();
+
+            it("Estructura de respuesta correcta", function(){
+                var resultado = auth.validarCredenciales("prueba", "prueba");
+
+                expect(isStruct(resultado)).toBeTrue();
+                expect( structKeyExists(resultado, "estado")).toBeTrue();
+                expect( IsBoolean(resultado.estado)).toBeTrue();
+                expect( structKeyExists(resultado, "id")).toBeTrue();
+                expect( IsNumeric(resultado.id)).toBeTrue();
+            });
+
             it("Credenciales correctas", function() {
                 var username = "admin";
                 var password = "1234";
 
                 var resultado = auth.validarCredenciales(username, password);
-                expect(resultado).toBeTrue();
+                expect(resultado.estado).toBeTrue();
+                expect(resultado.id).toBe(1);
             });
 
             it("Credenciales Incorrectas", function(){
@@ -17,7 +29,8 @@ component extends="testbox.system.BaseSpec" {
                 var password = "1234Falso";
 
                 var resultado = auth.validarCredenciales(username, password);
-                expect(resultado).toBeFalse();
+                expect(resultado.estado).toBeFalse();
+                expect(resultado.id).toBe(-1);
             })
 
             it("Credenciales Vacías", function(){
@@ -25,7 +38,8 @@ component extends="testbox.system.BaseSpec" {
                 var password = "";
 
                 var resultado = auth.validarCredenciales(username, password);
-                expect(resultado).toBeFalse();
+                expect(resultado.estado).toBeFalse();
+                expect(resultado.id).toBe(-1);
             })
             
         });

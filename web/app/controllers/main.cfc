@@ -46,7 +46,8 @@ function toggleTheme(struct rc) {
 
     function viewMessage(struct rc) {
         var messageService = new app.models.services.message();
-        rc.mensaje = messageService.getMessageArr( rc.id );
+        var resultado = messageService.getMessageArr( rc.id );
+        rc.mensaje = resultado.data;
     }
 
     function test(struct rc) {
