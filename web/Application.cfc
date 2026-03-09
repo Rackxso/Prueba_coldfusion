@@ -38,8 +38,15 @@ component extends="framework.one" {
     }
 
     function onError( exception, eventName ) {
+        if ( structKeyExists( exception, 'type' ) AND exception.type EQ 'FW1.viewNotFound' ) {
+            return view( 'shared/error' );
+        }
         writeDump( exception );
         abort;
+    }
+
+    public any function onMissingView( struct rc ) {
+        return view( 'shared/error' );
     }
 
 }
