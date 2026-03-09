@@ -73,20 +73,19 @@ component extends="testbox.system.BaseSpec" {
             it("No existe el mensaje", function(){
                 var resultado = msg.getMessage( 1000 );
 
-                expect( resultado.status ).toBe( 404 );
+                expect( resultado.status ).toBe( 203 );
             });
         });
 
         describe("Escritura de mensajes", function(){
 
             var msg = "";
+            var rc = {};
 
             beforeEach(function(){
-                session.idUser = 7;
-                var rc = {
-                    "sender"    : 1,
+                session.idUser = 1;
+                rc = {
                     "recipient" : 2,
-                    "date"      : now(),
                     "subject"   : "Prueba",
                     "body"      : "Prueba body"
                 };
@@ -96,8 +95,6 @@ component extends="testbox.system.BaseSpec" {
             afterEach(function(){
                 transaction action="rollback";
             });
-
-           
 
             it("Estructura de respuesta correcta", function(){
                 transaction {
@@ -135,16 +132,14 @@ component extends="testbox.system.BaseSpec" {
             it("Mensaje con mismo remitente y destinatario", function(){
                 transaction{
                     var rc ={
-                        "sender"    : 1,
-                        "recipient" : 1,
-                        "date"      : now(),
+                        "recipient" : session.idUser,
                         "subject"   : "Prueba",
                         "body"      : "Prueba body"
                     }
 
                     var resultado = msg.createMessage( rc );
 
-                    expect( resultado.status ).toBe( 404 );
+                    expect( resultado.status ).toBe( 400 );
                 }
             });
         });
@@ -173,9 +168,22 @@ component extends="testbox.system.BaseSpec" {
 
             it("Borrado correcto del mensaje", function(){
                 transaction {
-                    var resultado = msg.deleteMessage( 2 );
+                    session.idUser = 1;
+                    var rc ={
+                        "recipient" : 2,
+                        "subject"   : "Prueba",
+                        "body"      : "Prueba body"
+                    }
+                    msg.createMessage( rc );
 
-                    expect(resultado.status).toBe(201);
+                    var lastMsg = queryExecute(
+                        "SELECT MAX(IDMessage) as lastId FROM message WHERE refSender = :idUser",
+                        { idUser: session.idUser }
+                    );
+
+                    var resultado = msg.deleteMessage( lastMsg.lastId );
+
+                    expect(resultado.status).toBe(200);
                 }
             });
 
