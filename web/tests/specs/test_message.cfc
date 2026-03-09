@@ -1,5 +1,9 @@
 component extends="testbox.system.BaseSpec" {
 
+    private boolean function isString(any value){
+        return isSimpleValue(value) && !isNumeric(value) && !isBoolean(value);
+    }
+
     function run(){
 
         describe("Carga de mensajes", function(){
@@ -14,8 +18,10 @@ component extends="testbox.system.BaseSpec" {
                 var resultado = msg.getAllMessages();
 
                 expect( isStruct( resultado ) ).toBeTrue();
+
                 expect( structKeyExists( resultado, "status" ) ).toBeTrue();
                 expect( IsNumeric( resultado.status ) ).toBeTrue();
+                
                 expect( structKeyExists( resultado, "data" ) ).toBeTrue();
                 expect( IsQuery( resultado.data ) ).toBeTrue();
             });

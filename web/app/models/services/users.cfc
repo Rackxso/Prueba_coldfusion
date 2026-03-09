@@ -1,5 +1,5 @@
 component {
-    private struct function foundMissingKeys(struct rc, array requiredKeys){
+    private struct function findMissingKeys(struct rc, array requiredKeys){
         for(var key in requiredKeys){
             if(!structKeyExists(rc, key)){
                 return { found: true, message: "Falta el campo requerido: #key#" };
@@ -21,24 +21,22 @@ component {
     }
 
     public struct function getAllUsers(){
-        var statusCode = 200;
         var users = queryExecute("SELECT IDUser, Nickname, Email FROM user");
         if(users.recordCount == 0){
             statusCode = 203;
         }
-        return { status: statusCode, data: users };
+        return { status: 200, data: users };
     }
 
     public struct function getUser( string id ){
-        var statusCode = 200;
         var user = queryExecute(
             "SELECT IDUser, Nickname, Email FROM user WHERE IDUser = :id",
-            { id: id }
+            { id: arguments.id }
         );
         if(user.recordCount == 0){
-            return { status: 404};
+            return { status: 203};
         }
-        return { status: statusCode, data: user };
+        return { status: 200, data: user };
     }
 
     public struct function getCurrentUserNickname(){
@@ -55,7 +53,7 @@ component {
     }
 
     public struct function createUser( struct rc ){
-        var areThereMissingKeys = foundMissingKeys(rc, ["nickname", "password", "email"]);
+        var areThereMissingKeys = findMissingKeys(rc, ["nickname", "password", "email"]);
         if(areThereMissingKeys.found){
             return { status: 404 };
         }
@@ -74,7 +72,7 @@ component {
     }
 
     public struct function updateUser( struct rc ){
-        var areThereMissingKeys = foundMissingKeys(rc, ["nickname", "email"]);
+        var areThereMissingKeys = findMissingKeys(rc, ["nickname", "email"]);
         if(areThereMissingKeys.found){
             return { status: 404 };
         }
@@ -93,7 +91,7 @@ component {
     }
 
     public struct function updatePassword( struct rc ){
-        var areThereMissingKeys = foundMissingKeys(rc, ["nickname", "password", "newPassword"]);
+        var areThereMissingKeys = findMissingKeys(rc, ["nickname", "password", "newPassword"]);
         if(areThereMissingKeys.found){
             return { status: 404 };
         }
