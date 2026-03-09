@@ -186,15 +186,30 @@ component extends="testbox.system.BaseSpec" {
                 "password"  : "Fiestas",
                 "email"     : "prueba2@email.com"
             };
-            
+
             beforeEach(function(){
                 transaction action = "begin";
                 user = new app.models.services.users();
+
+                // Primero limpiar por si quedó algo de una ejecución anterior
+                queryExecute(
+                    "DELETE FROM user WHERE Email = :email",
+                    { email: rc.email }
+                );
+
+                // Insertamos el usuario para las pruebas
                 queryExecute(
                     "INSERT INTO user (Nickname, Password, Email) VALUES (:nickname, :password, :email)",
                     { nickname: rc.nickname, password: rc.password, email: rc.email }
                 );
-            })
+
+                // Apuntar la sesion al usuario recien creado
+                var newUser = queryExecute(
+                    "SELECT IDUser FROM user WHERE Email = :email",
+                    { email: rc.email }
+                );
+                session.idUser = newUser.IDUser;
+            });
 
             afterEach(function(){
                 transaction action="rollback";
@@ -224,7 +239,7 @@ component extends="testbox.system.BaseSpec" {
 
                 expect(resultado.status).toBe(200);
                 
-                var comprobacion = user.getUser(26);
+                var comprobacion = user.getUser(session.idUser);
                 expect(comprobacion.data.nickname).toBe("Juan");
             });
 
@@ -232,6 +247,7 @@ component extends="testbox.system.BaseSpec" {
                 var rc1 = {
                     "nickname"  : "Juan",
                     "password"  : "Fiestas",
+                    "newPassword"  : "Descanso",
                     "email"     : "prueba2@email.com"
                 };
 
@@ -245,6 +261,8 @@ component extends="testbox.system.BaseSpec" {
                     "nickname"  : "Juan",
                     "email"     : "noexiste@email.com"
                 };
+
+                session.idUser = 0;
 
                 var resultado = user.updateUser(rc1);
 
@@ -263,9 +281,7 @@ component extends="testbox.system.BaseSpec" {
             });
         });
 
-        describe("Eliminar usuarios", function(){
-
-            
+        describe("Eliminar usuarios", function(){           
             var user = "";
 
             var rc = {
@@ -275,13 +291,27 @@ component extends="testbox.system.BaseSpec" {
             };
         
             beforeEach(function(){
-                user = new app.models.services.users();
-                session.idUser = 97;
                 transaction action = "begin";
+                user = new app.models.services.users();
+
+                // Primero limpiar por si quedó algo de una ejecución anterior
+                queryExecute(
+                    "DELETE FROM user WHERE Email = :email",
+                    { email: rc.email }
+                );
+
+                // Insertamos el usuario para las pruebas
                 queryExecute(
                     "INSERT INTO user (Nickname, Password, Email) VALUES (:nickname, :password, :email)",
                     { nickname: rc.nickname, password: rc.password, email: rc.email }
                 );
+
+                // Apuntar la sesion al usuario recien creado
+                var newUser = queryExecute(
+                    "SELECT IDUser FROM user WHERE Email = :email",
+                    { email: rc.email }
+                );
+                session.idUser = newUser.IDUser;
             });
         
             afterEach(function(){

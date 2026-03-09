@@ -1,4 +1,25 @@
 component {
+    private struct function foundMissingKeys(struct rc, array requiredKeys){
+        for(var key in requiredKeys){
+            if(!structKeyExists(rc, key)){
+                return { found: true, message: "Falta el campo requerido: #key#" };
+            }
+        }
+        return { found: false };
+    }
+    
+    public string function getInitials( string nombre ){
+        var partes = ListToArray(nombre.trim(), " ");
+        if(ArrayLen(partes) == 0){
+            return "";
+        }
+        var iniciales = UCase(left(partes[1], 1));
+        if(arrayLen(partes) > 1){
+            iniciales &= uCase(left(partes[2], 1));
+        }
+        return iniciales;
+    }
+
     public struct function getAllUsers(){
         var statusCode = 200;
         var users = queryExecute("SELECT IDUser, Nickname, Email FROM user");
@@ -34,7 +55,10 @@ component {
     }
 
     public struct function createUser( struct rc ){
-        var statusCode = 200;
+        var areThereMissingKeys = foundMissingKeys(rc, ["nickname", "password", "email"]);
+        if(areThereMissingKeys.found){
+            return { status: 404 };
+        }
         var exists = queryExecute(
             "SELECT * FROM user WHERE Email = :email",
             { email: rc.email }
@@ -46,69 +70,59 @@ component {
             "INSERT INTO user (Nickname, Password, Email) VALUES (:nickname, :password, :email)",
             { nickname: rc.nickname, password: rc.password, email: rc.email }
         );
-        return { status: statusCode};
+        return { status: 200};
     }
 
-    public struct function updateUser( string nickname, string email ){
-        var statusCode = 200;
-        var idUser = session.idUser;
+    public struct function updateUser( struct rc ){
+        var areThereMissingKeys = foundMissingKeys(rc, ["nickname", "email"]);
+        if(areThereMissingKeys.found){
+            return { status: 404 };
+        }
         var exists = queryExecute(
             "SELECT * FROM user WHERE IDUser = :id",
-            { id: idUser }
+            { id: session.idUser }
         );
         if(exists.recordCount == 0){
-            return { status: 404};
+            return { status: 404 };
         }
-        queryExecute(
+        var updatedUser = queryExecute(
             "UPDATE user SET Nickname = :nickname, Email = :email WHERE IDUser = :id",
-            { nickname: nickname, email: email, id: idUser }
+            { nickname: rc.nickname, email: rc.email, id: session.idUser }
         );
-        return { status: statusCode};
+        return { status: 200, data: updatedUser };
     }
 
-    public struct function updatePassword( string currentPassword, string newPassword ){
-        var statusCode = 200;
-        var idUser = session.idUser;
+    public struct function updatePassword( struct rc ){
+        var areThereMissingKeys = foundMissingKeys(rc, ["nickname", "password", "newPassword"]);
+        if(areThereMissingKeys.found){
+            return { status: 404 };
+        }
         var user = queryExecute(
             "SELECT * FROM user WHERE IDUser = :id AND Password = :password",
-            { id: idUser, password: currentPassword }
+            { id: session.idUser, password: rc.password }
         );
         if(user.recordCount == 0){
             return { status: 404};
         }
         queryExecute(
             "UPDATE user SET Password = :newPassword WHERE IDUser = :id",
-            { newPassword: newPassword, id: idUser }
+            { newPassword: rc.newPassword, id: session.idUser }
         );
-        return { status: statusCode};
+        return { status: 200};
     }
 
     public struct function deleteUser(){
-        var statusCode = 200;
-        var idUser = session.idUser;
         var exists = queryExecute(
             "SELECT * FROM user WHERE IDUser = :id",
-            { id: idUser }
+            { id: session.idUser }
         );
         if(exists.recordCount == 0){
             return { status: 404};
         }
         queryExecute(
             "DELETE FROM user WHERE IDUser = :id",
-            { id: idUser }
+            { id: session.idUser }
         );
-        return { status: statusCode};
-    }
-
-    public string function getInitials( string nombre ){
-        var partes = ListToArray(nombre.trim(), " ");
-        if(ArrayLen(partes) == 0){
-            return "";
-        }
-        var iniciales = UCase(left(partes[1], 1));
-        if(arrayLen(partes) > 1){
-            iniciales &= uCase(left(partes[2], 1));
-        }
-        return iniciales;
+        return { status: 200};
     }
 }
