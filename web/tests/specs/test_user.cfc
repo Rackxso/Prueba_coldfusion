@@ -136,37 +136,67 @@ component extends="testbox.system.BaseSpec" {
         describe("Creación de usuarios", function(){
 
             var user = "";
-
+            var rc = {
+                    "nickname"  : "Paco",
+                    "password"  : "Fiestas",
+                    "email"     : "prueba2@email.com"
+                };
             beforeEach(function(){
+                user = new app.models.services.users();
+                transaction action = "begin";
+            });
+
+            afterEach(function(){
+                transaction action="rollback";
+                queryExecute(
+                    "DELETE FROM user WHERE Email = :email",
+                    { email: rc.email }
+                );
+            });
+
+            it("Estructura de la respuesta correcta", function(){
+                var resultado = user.createUser( rc );
+
+                expect( isStruct( resultado ) ).toBeTrue();
+                expect( structKeyExists( resultado, "status" ) ).toBeTrue();
+                expect( IsNumeric( resultado.status ) ).toBeTrue();
+            });
+
+            it("Creacion correcta del usuario", function(){
+                var resultado = user.createUser(rc);
+
+                expect(resultado.status).toBe(200);
+            });
+
+            it("Ya esta ese email registrado", function(){
                 var rc = {
                     "nickname"  : "Paco",
                     "password"  : "Fiestas",
-                    "email"     : "pacofietas@email.com"
-                };
+                    "email"     : "pedro@email.com"
+                }
+                var resultado = user.createUser(rc);
 
-                user = new app.models.services.users();
+                expect(resultado.status).toBe(409);
             });
+        });
+
+        describe("Actualizar Usuario", function(){
+            
+            beforeEach(function(){
+                transaction action = "begin";
+                user = new app.models.services.users();
+            })
 
             afterEach(function(){
                 transaction action="rollback";
             });
 
-            it("Estructura de la respuesta correcta", function(){
-                transaction {
-                    var resultado = user.createUser( rc );
+            it("Estructura de respuesta correcta", function(){
+                var resultado = user.updateUser( rc );
 
-                    expect( isStruct( resultado ) ).toBeTrue();
-                    expect( structKeyExists( resultado, "status" ) ).toBeTrue();
-                    expect( IsNumeric( resultado.status ) ).toBeTrue();
-                }
-            });
-
-            it("Creación correcta del usuario", function(){
-                transaction {
-                    var resultado = user.createUser(rc);
-
-                    expect(resultado.status).toBe(200)
-                }
+                expect( isStruct( resultado ) ).toBeTrue();
+                expect( structKeyExists( resultado, "status" ) ).toBeTrue();
+                expect( IsNumeric( resultado.status ) ).toBeTrue();
             });
         });
 
@@ -175,10 +205,6 @@ component extends="testbox.system.BaseSpec" {
 
             beforeEach(function(){
                 user = new app.models.services.users();
-            });
-
-            afterEach(function(){
-                transaction action="rollback";
             });
 
             it("Devuelve las iniciales de un usuario con varias palabras en su usuario", function(){
