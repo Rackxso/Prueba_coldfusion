@@ -179,7 +179,7 @@ component extends="testbox.system.BaseSpec" {
 
             it("Recibe un contacto especifico", function(){
                 var resultado = contact.getContactFromUser(2);
-                
+
                 expect(resultado.data.recordCount).toBeGT(0);
                 expect(resultado.status).toBe(200);
             });
@@ -233,20 +233,36 @@ component extends="testbox.system.BaseSpec" {
                 transaction{
                     var resultado = contact.createContact(rc);
 
+                    expect(resultado.status).toBe(200);
                 }
             });
 
             it("Ya existe el contacto", function(){
                 transaction{
+                    contact.createContact(rc);
                     var resultado = contact.createContact(rc);
 
+                    expect(resultado.status).toBe(400);
                 }
             });
 
-            it("No existe uno de los usuarios", function(){
+            it("No existe el usuario que va a ser contacto", function(){
                 transaction{
-                    var resultado = contact.createContact(rc);
+                    var rc1 = {
+                        "idContact" : 0
+                    }
+                    var resultado = contact.createContact(rc1);
 
+                    expect(resultado.status).toBe(404);
+                }
+            });
+
+            it("No se envio id de contacto", function(){
+                transaction{
+                    var rc1 = {}    
+                    var resultado = contact.createContact(rc1);
+
+                    expect(resultado.status).toBe(404);
                 }
             });
         });
@@ -256,11 +272,84 @@ component extends="testbox.system.BaseSpec" {
             var rc = {};
 
             beforeEach(function(){
+                session.idUser = 98;
                 contact = new app.models.services.contacts();
                 rc = {
-                    "idContact": 98,
-                    "newIdContact" : 99
+                    "idContact": 99,
+                    "newIdContact" : 100
                 };
+                transaction action = "begin";
+                queryExecute(
+                    "INSERT INTO user (IDUser, Nickname, Password, Email) VALUES
+                    (98, 'test98', 'test', 'test98@test.com'),
+                    (99, 'test99', 'test', 'test99@test.com'),
+                    (100, 'test100', 'test', 'test100@test.com')"
+                );
+                queryExecute(
+                    "INSERT INTO contact (IDUser, IDContact) VALUES (98, 99)"
+                );
+            });
+
+            afterEach(function(){
+                transaction action = "rollback";
+                queryExecute(
+                    "DELETE FROM contact WHERE IDUser = 98 AND (IDContact = 99 OR IDContact = 100)" 
+                );
+                queryExecute("DELETE FROM user WHERE IDUser IN (98, 99, 100)");
+            });
+
+            it("Estrucutra de respuesta correcta", function(){
+                transaction{
+                    var resultado = contact.updateContact(rc);
+                    
+                    expect(isStruct(resultado)).toBeTrue();
+
+                    expect(structKeyExists( resultado, "status" )).toBeTrue();
+                    expect(IsNumeric( resultado.status )).toBeTrue();
+                }
+            });
+
+            it("Actualiza correctamente", function(){
+                transaction{
+                    var resultado = contact.updateContact(rc);
+                    
+                    expect(resultado.status).toBe(200);
+                }
+            });
+
+            it("No existe el contacto", function(){
+                transaction{
+                    rc = {
+                        "idContact" : 0,
+                        "idnewContact" : 0
+                    }
+                    var resultado = contact.updateContact(rc);
+
+                    expect(resultado.status).toBe(404);
+                }
+            });
+            
+            it("No existe el nuevo usuario", function(){
+                transaction{
+                    rc = {
+                        "idContact" :99,
+                        "idnewContact" : 0
+                    }
+                    var resultado = contact.updateContact(rc);
+
+                    expect(resultado.status).toBe(404);
+                }
+            });
+            
+            it("Faltan campos", function(){
+                transaction{
+                    rc={
+                        "idContact": 99
+                    }
+                    var resultado = contact.updateContact(rc);
+
+                    expect(resultado.status).toBe(404);
+                }
             });
         });
         
@@ -269,7 +358,67 @@ component extends="testbox.system.BaseSpec" {
             var rc = {};
 
             beforeEach(function(){
+                session.idUser = 98;
                 contact = new app.models.services.contacts();
+                rc = {
+                    "idContact": 99
+                };
+                transaction action = "begin";
+                queryExecute(
+                    "INSERT INTO user (IDUser, Nickname, Password, Email) VALUES
+                    (98, 'test98', 'test', 'test98@test.com'),
+                    (99, 'test99', 'test', 'test99@test.com')"
+                );
+                queryExecute(
+                    "INSERT INTO contact (IDUser, IDContact) VALUES (98, 99)"
+                );
+            });
+
+            afterEach(function(){
+                transaction action = "rollback";
+                queryExecute(
+                    "DELETE FROM contact WHERE IDUser = 98 AND IDContact = 99" 
+                );
+                queryExecute("DELETE FROM user WHERE IDUser IN (98, 99)");
+            });
+
+            it("Estrucutra de respuesta correcta", function(){
+                transaction{
+                    var resultado = contact.deleteContact(rc);
+
+                    expect(isStruct(resultado)).toBeTrue();
+
+                    expect(structKeyExists( resultado, "status" )).toBeTrue();
+                    expect(IsNumeric( resultado.status )).toBeTrue();
+                }
+            });
+
+            it("Borrado correcto", function(){
+                transaction{
+                    var resultado = contact.deleteContact(rc);
+
+                    expect(resultado.status).toBe(200);
+                }
+            });
+            
+            it("No existe el contacto", function(){
+                transaction{
+                    rc = {
+                        "idContact": 0
+                    }
+                    var resultado = contact.deleteContact(rc);
+
+                    expect(resultado.status).toBe(404);
+                }
+            });
+            
+            it("Faltan Campos", function(){
+                transaction{
+                    rc = {}
+                    var resultado = contact.deleteContact(rc);
+
+                    expect(resultado.status).toBe(404);
+                }
             });
         });
     }

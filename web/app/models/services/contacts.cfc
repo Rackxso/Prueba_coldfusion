@@ -55,11 +55,18 @@ component {
         if(areThereMissingKeys.found){
             return { status: 404 };
         }
-        var exists = queryExecute(
+        var existsUser = queryExecute(
+            "SELECT * FROM user WHERE IDuser = :id",
+            { id: rc.idContact }
+        );
+        if( existsUser.recordCount == 0 ){
+            return { status: 404 };
+        }
+        var existsContact = queryExecute(
             "SELECT * FROM contact WHERE idUser = :idUser AND idContact = :idContact",
             { idUser: session.idUser, idContact: rc.idContact }
         );
-        if( exists.recordCount != 0 ){
+        if( existsContact.recordCount != 0 ){
             return { status: 400 };
         }
         queryExecute(
@@ -70,7 +77,7 @@ component {
     }
 
     public struct function updateContact( struct rc ){
-        var areThereMissingKeys = findMissingKeys(rc, ["idContact"]);
+        var areThereMissingKeys = findMissingKeys(rc, ["idContact", "newIdContact"]);
         if(areThereMissingKeys.found){
             return { status: 404 };
         }
@@ -79,6 +86,13 @@ component {
             { idUser: session.idUser, idContact: rc.idContact }
         );
         if( exists.recordCount == 0 ){
+            return { status: 404 };
+        }
+        var existsUser = queryExecute(
+            "SELECT * FROM user WHERE IDuser = :id",
+            { id: rc.newIdContact }
+        );
+        if(existsUser.recordCount == 0){
             return { status: 404 };
         }
         queryExecute(
