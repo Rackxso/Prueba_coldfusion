@@ -12,9 +12,14 @@
     "eliminar": "Eliminar",
     "responder": "Responder",
     "volverBandeja": "Volver a la bandeja",
-    "para": "Para: mí",
+    "para": "Para",
     "cerrarSesion": "Cerrar sesión",
     "idioma": "EN",
     "temaClaro": "Tema claro",
-    "temaOscuro": "Tema oscuro"
+    "temaOscuro": "Tema oscuro",
+    "asunto": "Asunto",
+    "mensaje": "Mensaje",
+    "escribeMensaje": "Escribe el mensaje aqui...",
+    "enviar": "Enviar",
+    "cancelar": "Cancelar"
 }>

@@ -50,6 +50,73 @@ component {
         rc.mensaje = resultado.data;
     }
 
+    function listaContactos(struct rc){
+        var contactService = new app.models.services.contacts();
+        var userService = new app.models.services.users();
+        var idContactos = contactService.getAllContactsFromUser().data;
+        var usuarios = [];
+
+        for (var contacto in idContactos) {
+            arrayAppend(usuarios, userService.getUser(contacto.IDContact).data);
+        }
+
+        rc.contactos = usuarios;
+    }
+
+
+    function nuevoMensaje(struct rc){
+        var contactService = new app.models.services.contacts();
+        var userService = new app.models.services.users();
+        var idContactos = contactService.getAllContactsFromUser().data;
+        var usuarios = [];
+        for(var contacto in idContactos){
+            arrayAppend(usuarios, userService.getUser(contacto.IDContact).data);
+        }
+        rc.contactos = usuarios;
+        if(!structKeyExists(rc, "idTo")){
+            rc.idTo = "";
+        }
+    }
+
+    function enviarMensaje(rc) {
+
+        // Convertimos idTo → recipient para el servicio
+        if (structKeyExists(rc, "idTo")) {
+            rc.recipient = rc.idTo;
+        }
+
+        var messageService = new app.models.services.messages();
+        var result = messageService.createMessage(rc);
+
+        if (result.status == 404) {
+            rc.error = "Faltan campos obligatorios o el destinatario no existe.";
+            rc.view = "main.nuevoMensaje";
+            return;
+        }
+
+        if (result.status == 400) {
+            rc.error = "No puedes enviarte un mensaje a ti mismo.";
+            rc.view = "main.nuevoMensaje";
+            return;
+        }
+
+        if (result.status == 200) {
+            location("?action=main.home");
+            return;
+        }
+
+        rc.error = "Ha ocurrido un error inesperado.";
+        rc.view = "main.nuevoMensaje";
+    }
+
+    function before(struct rc) {
+        if(structKeyExists(session, "idUser")) {
+            var userService = new app.models.services.users();
+            var userData = userService.getUser(session.idUser);
+            rc.userNickname = userData.data.Nickname;
+        }
+    }
+
     function test(struct rc) {
         var contactService = new app.models.services.contacts();
     }

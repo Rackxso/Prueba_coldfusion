@@ -48,36 +48,36 @@
         <!--- Asunto --->
         <div class="px-8 pt-8 pb-6 border-b border-line dark:border-gray-700">
             <h1 class="font-display text-2xl font-bold text-ink dark:text-white leading-snug mb-5">
-                #rc.mensaje.asunto#
+                #rc.mensaje.subject#
             </h1>
 
             <!--- Info del remitente --->
             <div class="flex items-center justify-between flex-wrap gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-medium tracking-wide flex-shrink-0 border
-                        #IIF(NOT rc.mensaje.leido, DE('bg-accent-soft text-accent border-transparent'), DE('bg-paper-warm dark:bg-gray-700 text-ink-soft dark:text-gray-400 border-line dark:border-gray-600'))#">
-                        #rc.mensaje.avatar#
+                        #IIF(NOT rc.mensaje.seen, DE('bg-accent-soft text-accent border-transparent'), DE('bg-paper-warm dark:bg-gray-700 text-ink-soft dark:text-gray-400 border-line dark:border-gray-600'))#">
+                        <!---#rc.mensaje.avatar#---> Hola
                     </div>
                     <div>
-                        <div class="text-sm font-semibold text-ink dark:text-white">#rc.mensaje.remitente#</div>
+                        <div class="text-sm font-semibold text-ink dark:text-white">#rc.mensaje.refsender#</div>
                         <div class="text-xs text-ink-ghost dark:text-gray-400">#lang.para#</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
-                    <!---<cfif NOT rc.mensaje.leido>
+                    <!---<cfif NOT rc.mensaje.seen>
                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-accent bg-accent-soft px-2.5 py-1 rounded-full">
                             <div class="w-1.5 h-1.5 rounded-full bg-accent"></div>
                             #lang.sinLeer#
                         </span>
                     </cfif>--->
-                    <span class="text-xs text-ink-ghost dark:text-gray-400">#dateTimeFormat(rc.mensaje.fecha, "dd/MM/yyyy HH:mm")#</span>
+                    <span class="text-xs text-ink-ghost dark:text-gray-400">#dateTimeFormat(rc.mensaje.datetime, "dd/MM/yyyy HH:mm")#</span>
                 </div>
             </div>
         </div>
 
         <!--- Cuerpo del mensaje --->
         <div class="px-8 py-8">
-            <p class="text-sm text-ink dark:text-gray-300 leading-relaxed">#rc.mensaje.mensaje#</p>
+            <p class="text-sm text-ink dark:text-gray-300 leading-relaxed">#rc.mensaje.body#</p>
         </div>
 
     </div>

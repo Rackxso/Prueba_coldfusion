@@ -12,9 +12,14 @@
     "eliminar": "Delete",
     "responder": "Reply",
     "volverBandeja": "Back to inbox",
-    "para": "To: me",
+    "para": "To",
     "cerrarSesion": "Log out",
     "idioma": "ES",
     "temaClaro": "Light mode",
-    "temaOscuro": "Dark mode"
+    "temaOscuro": "Dark mode",
+    "asunto": "Subject",
+    "mensaje": "Message",
+    "escribeMensaje": "Type your message here...",
+    "enviar": "Send",
+    "cancelar": "Cancel"
 }>

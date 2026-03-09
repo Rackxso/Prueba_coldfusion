@@ -37,7 +37,7 @@
             </p>
         </div>
         <div class="flex gap-3">
-            <a href="?action=contactos.lista"
+            <a href="?action=main.listaContactos"
                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-white dark:bg-gray-800 text-ink dark:text-gray-300 border border-line dark:border-gray-700 transition-all duration-200 hover:border-ink dark:hover:border-gray-400 hover:bg-paper-warm dark:hover:bg-gray-700 no-underline">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -47,7 +47,7 @@
                 </svg>
                 #lang.verContactos#
             </a>
-            <a href="?action=mensaje.nuevo"
+            <a href="?action=main.mensaje"
                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-[##a83a22] text-white transition-all duration-200 hover:bg-[##a83a22] hover:-translate-y-px hover:shadow-lg no-underline">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"/>

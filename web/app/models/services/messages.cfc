@@ -53,11 +53,11 @@ component {
         return { status: statusCode, data: messages };
     }
 
-    public struct function getMessageFromUser(struct rc){
+    public struct function getMessageFromUser(string id){
         var statusCode = 200;
         var message = queryExecute(
-            "SELECT * FROM message WHERE IDMessage = :id AND (refSender = :idUser OR refRecipient = :idUser)",
-            { id: rc.id, idUser: session.idUser }
+            "SELECT * FROM message WHERE IDMessage = :id AND refRecipient = :idUser",
+            { id: arguments.id, idUser: session.idUser }
         );
         if(message.recordCount == 0){
             statusCode = 203;

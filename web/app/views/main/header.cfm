@@ -6,7 +6,11 @@
     </div>
     <div class="flex items-center gap-3 text-sm text-ink-soft dark:text-gray-400">
         <cfif structKeyExists(session, "idUser")>
-            <span class="text-ink dark:text-gray-300">#rc.userNickname#</span>
+            <cfif structKeyExists(session, "idUser")>
+                <cfif structKeyExists(rc, "userNickname")>
+                    <span class="text-ink dark:text-gray-300">#rc.userNickname#</span>
+                    </cfif>
+                </cfif>
 
             <!--- Menú ajustes --->
             <div class="relative" id="settingsMenu">
