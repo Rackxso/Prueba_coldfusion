@@ -1,87 +1,109 @@
 component {
+    private struct function findMissingKeys(struct rc, array requiredKeys){
+        for(var key in requiredKeys){
+            if(!structKeyExists(rc, key)){
+                return { found: true, message: "Falta el campo requerido: #key#" };
+            }
+        }
+        return { found: false };
+    }
+    
     public struct function getAllContacts(){
-        var statusCode = 200;
         var contacts = queryExecute("SELECT * FROM contact"); 
         if(contacts.recordCount == 0){
-            statusCode = 203;
+            return { status: 203 };
         }
-        return { status: statusCode, data: contacts };
+        return { status: 200, data: contacts };
     }
+
     public struct function getContact( string id ){
-        var statusCode = 200;
         var contact = queryExecute(
             "SELECT * FROM contact WHERE idContact = :id", 
-            {id:id}
+            { id: arguments.id }
         );
-        return { status: statusCode, data: contact };
+        if(contact.recordCount == 0){
+            return { status: 203 };
+        }
+        return { status: 200, data: contact };
     }
+
     public struct function getAllContactsFromUser(){
-        var statusCode = 200;
-        var idUser = session.idUser;
         var contacts = queryExecute(
             "SELECT * FROM contact WHERE idUser = :id", 
-            {id:idUser}
+            { id: session.idUser }
         ); 
         if(contacts.recordCount == 0){
-            statusCode = 203;
+            return { status: 203 };
         }
-        return { status: statusCode, data: contacts };
+        return { status: 200, data: contacts };
     }
+
     public struct function getContactFromUser( string id ){
         var statusCode = 200;
-        var idUser = session.idUser;
         var contact = queryExecute(
             "SELECT * FROM contact WHERE idUser = :idUser AND idContact = :idContact", 
-            {idUser:idUser, idContact:id}
+            { idUser: session.idUser, idContact: id }
         );
-        return { status: statusCode, data: contact };
+        if(contact.recordCount == 0){
+            return { status: 203 };
+        }
+        return { status: 200, data: contact };
     }
-    public struct function createContact( string idContact ){
-        var statusCode = 200;
-        var idUser = session.idUser;
+
+    public struct function createContact( struct rc ){
+        var areThereMissingKeys = findMissingKeys(rc, ["idContact"]);
+        if(areThereMissingKeys.found){
+            return { status: 404 };
+        }
         var exists = queryExecute(
             "SELECT * FROM contact WHERE idUser = :idUser AND idContact = :idContact",
-            { idUser: idUser, idContact: idContact }
+            { idUser: session.idUser, idContact: rc.idContact }
         );
-        if( exists.recordCount > 0 ){
-            return { status: 409};
+        if( exists.recordCount != 0 ){
+            return { status: 400 };
         }
         queryExecute(
             "INSERT INTO contact (idUser, idContact) VALUES (:idUser, :idContact)",
-            { idUser: idUser, idContact: idContact }
+            { idUser: session.idUser, idContact: rc.idContact }
         );
-        return { status: statusCode};
+        return { status: 200 };
     }
-    public struct function updateContact( string idContact, string newIdContact ){
-        var statusCode = 200;
-        var idUser = session.idUser;
+
+    public struct function updateContact( struct rc ){
+        var areThereMissingKeys = findMissingKeys(rc, ["idContact"]);
+        if(areThereMissingKeys.found){
+            return { status: 404 };
+        }
         var exists = queryExecute(
             "SELECT * FROM contact WHERE idUser = :idUser AND idContact = :idContact",
-            { idUser: idUser, idContact: idContact }
+            { idUser: session.idUser, idContact: rc.idContact }
         );
         if( exists.recordCount == 0 ){
-            return { status: 404};
+            return { status: 404 };
         }
         queryExecute(
             "UPDATE contact SET idContact = :newIdContact WHERE idUser = :idUser AND idContact = :idContact",
-            { idUser: idUser, idContact: idContact, newIdContact: newIdContact }
+            { idUser: session.idUser, idContact: rc.idContact, newIdContact: rc.newIdContact }
         );
-        return { status: statusCode};
+        return { status: 200};
     }
-    public struct function deleteContact( string idContact ){
-        var statusCode = 200;
-        var idUser = session.idUser;
+
+    public struct function deleteContact( struct rc ){
+        var areThereMissingKeys = findMissingKeys(rc, ["idContact"]);
+        if(areThereMissingKeys.found){
+            return { status: 404 };
+        }
         var exists = queryExecute(
             "SELECT * FROM contact WHERE idUser = :idUser AND idContact = :idContact",
-            { idUser: idUser, idContact: arguments.idContact }
+            { idUser: session.idUser, idContact: rc.idContact }
         );
         if( exists.recordCount == 0 ){
             return { status: 404};
         }
         queryExecute(
             "DELETE FROM contact WHERE idUser = :idUser AND idContact = :idContact",
-            { idUser: idUser, idContact: arguments.idContact }
+            { idUser: session.idUser, idContact: rc.idContact }
         );
-        return { status: statusCode};
+        return { status: 200};
     }
 }

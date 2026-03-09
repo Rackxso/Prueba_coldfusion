@@ -1,5 +1,9 @@
 component extends="testbox.system.BaseSpec" {
 
+    private boolean function isString(any value){
+        return isSimpleValue(value) && !isNumeric(value) && !isBoolean(value);
+    }
+
     function run(){
 
         // Credenciales correctas:
@@ -17,18 +21,18 @@ component extends="testbox.system.BaseSpec" {
                 var resultado = user.getAllUsers();
 
                 expect(isStruct(resultado)).toBeTrue();
+
                 expect(structKeyExists(resultado, "status")).toBeTrue();
                 expect(IsNumeric(resultado.status)).toBeTrue();
-                expect(structKeyExists(resultado, "data")).toBeTrue();
-                expect(isStruct(resultado)).toBeTrue();
-                expect(structKeyExists(resultado, "status")).toBeTrue();
-                expect(IsNumeric(resultado.status)).toBeTrue();
+
                 expect(structKeyExists(resultado, "data")).toBeTrue();
                 expect(IsQuery(resultado.data)).toBeTrue();
+
                 expect(structKeyExists(resultado.data, "nickname")).toBeTrue();
-                expect(isSimpleValue( resultado.data.nickname ) && !isNumeric( resultado.data.nickname ) && !isBoolean( resultado.data.nickname )).toBeTrue();
+                expect(isString(resultado.data.nickname)).toBeTrue();
+
                 expect(structKeyExists(resultado.data, "email")).toBeTrue();
-                expect(isSimpleValue( resultado.data.email ) && !isNumeric( resultado.data.email ) && !isBoolean( resultado.data.email )).toBeTrue();
+                expect(isString(resultado.data.email)).toBeTrue();
             });
 
             it("Recibe todos los usuario de forma correcta", function(){
@@ -56,25 +60,31 @@ component extends="testbox.system.BaseSpec" {
             });
 
             it("Estructura de respuesta correcta", function(){
-                var resultado = user.getUser(7);
+                var resultado = user.getUser(1);
 
                 expect(isStruct(resultado)).toBeTrue();
+
                 expect(structKeyExists(resultado, "status")).toBeTrue();
                 expect(IsNumeric(resultado.status)).toBeTrue();
+
                 expect(structKeyExists(resultado, "data")).toBeTrue();
                 expect(IsQuery(resultado.data)).toBeTrue();
+
                 expect(structKeyExists(resultado.data, "nickname")).toBeTrue();
-                expect(isSimpleValue( resultado.data.nickname ) && !isNumeric( resultado.data.nickname ) && !isBoolean( resultado.data.nickname )).toBeTrue();
+                expect(isString(resultado.data.nickname)).toBeTrue();
+                
                 expect(structKeyExists(resultado.data, "email")).toBeTrue();
-                expect(isSimpleValue( resultado.data.email ) && !isNumeric( resultado.data.email ) && !isBoolean( resultado.data.email )).toBeTrue();
+                expect(isString(resultado.data.email)).toBeTrue();
             });
 
             it("Estructura de respuesta correcta con usuario incorrecto", function(){
                 var resultado = user.getUser(100);
 
                 expect(isStruct(resultado)).toBeTrue();
+
                 expect(structKeyExists(resultado, "status")).toBeTrue();
                 expect(IsNumeric(resultado.status)).toBeTrue();
+
                 expect(structKeyExists(resultado, "data")).toBeFalse();
             });
 
@@ -87,9 +97,9 @@ component extends="testbox.system.BaseSpec" {
             });
 
             it("Recibe un usuario erróneo", function(){
-                var resultado = user.getUser(1000);
+                var resultado = user.getUser(0);
 
-                expect(resultado.status).toBe(404);
+                expect(resultado.status).toBe(203);
             });
         });
 
@@ -136,12 +146,12 @@ component extends="testbox.system.BaseSpec" {
         describe("Creación de usuarios", function(){
             user = new app.models.services.users();
             var rc = {
-                    "nickname"  : "Paco",
-                    "password"  : "Fiestas",
-                    "email"     : "prueba2@email.com"
-                };
+                "nickname"  : "Paco",
+                "password"  : "Fiestas",
+                "email"     : "prueba2@email.com"
+            };
+
             beforeEach(function(){
-                
                 transaction action = "begin";
             });
 

@@ -1,5 +1,5 @@
 component {
-    private struct function foundMissingKeys(struct rc, array requiredKeys){
+    private struct function findMissingKeys(struct rc, array requiredKeys){
         for(var key in requiredKeys){
             if(!structKeyExists(rc, key)){
                 return { found: true, message: "Falta el campo requerido: #key#" };
@@ -66,7 +66,7 @@ component {
     }
 
     public struct function createMessage(struct rc){
-        var areThereMissingKeys = foundMissingKeys(rc, ["recipient", "subject", "body"]);
+        var areThereMissingKeys = findMissingKeys(rc, ["recipient", "subject", "body"]);
         if(areThereMissingKeys.found){
             return { status: 404 };
         }
