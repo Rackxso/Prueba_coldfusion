@@ -168,7 +168,20 @@ component extends="testbox.system.BaseSpec" {
 
             it("Borrado correcto del mensaje", function(){
                 transaction {
-                    var resultado = msg.deleteMessage( 2 );
+                    session.idUser = 1;
+                    var rc ={
+                        "recipient" : 2,
+                        "subject"   : "Prueba",
+                        "body"      : "Prueba body"
+                    }
+                    msg.createMessage( rc );
+
+                    var lastMsg = queryExecute(
+                        "SELECT MAX(IDMessage) as lastId FROM message WHERE refSender = :idUser",
+                        { idUser: session.idUser }
+                    );
+
+                    var resultado = msg.deleteMessage( lastMsg.lastId );
 
                     expect(resultado.status).toBe(200);
                 }
