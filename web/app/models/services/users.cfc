@@ -74,7 +74,7 @@ component {
             { id: idUser, password: currentPassword }
         );
         if(user.recordCount == 0){
-            return { status: 401};
+            return { status: 404};
         }
         queryExecute(
             "UPDATE user SET Password = :newPassword WHERE IDUser = :id",

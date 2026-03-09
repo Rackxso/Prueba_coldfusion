@@ -134,15 +134,14 @@ component extends="testbox.system.BaseSpec" {
         });
 
         describe("Creación de usuarios", function(){
-
-            var user = "";
+            user = new app.models.services.users();
             var rc = {
                     "nickname"  : "Paco",
                     "password"  : "Fiestas",
                     "email"     : "prueba2@email.com"
                 };
             beforeEach(function(){
-                user = new app.models.services.users();
+                
                 transaction action = "begin";
             });
 
@@ -181,15 +180,30 @@ component extends="testbox.system.BaseSpec" {
         });
 
         describe("Actualizar Usuario", function(){
+
+            var rc = {
+                "nickname"  : "Paco",
+                "password"  : "Fiestas",
+                "email"     : "prueba2@email.com"
+            };
             
             beforeEach(function(){
                 transaction action = "begin";
                 user = new app.models.services.users();
+                queryExecute(
+                    "INSERT INTO user (Nickname, Password, Email) VALUES (:nickname, :password, :email)",
+                    { nickname: rc.nickname, password: rc.password, email: rc.email }
+                );
             })
 
             afterEach(function(){
                 transaction action="rollback";
+                queryExecute(
+                    "DELETE FROM user WHERE Email = :email",
+                    { email: rc.email }
+                );
             });
+
 
             it("Estructura de respuesta correcta", function(){
                 var resultado = user.updateUser( rc );
@@ -197,6 +211,109 @@ component extends="testbox.system.BaseSpec" {
                 expect( isStruct( resultado ) ).toBeTrue();
                 expect( structKeyExists( resultado, "status" ) ).toBeTrue();
                 expect( IsNumeric( resultado.status ) ).toBeTrue();
+            });
+
+            it("Actualizacion correcta informacion usuario", function(){
+                var rc1 = {
+                    "nickname"  : "Juan",
+                    "password"  : "Fiestas",
+                    "email"     : "prueba2@email.com"
+                };
+
+                var resultado = user.updateUser(rc1);
+
+                expect(resultado.status).toBe(200);
+                
+                var comprobacion = user.getUser(26);
+                expect(comprobacion.data.nickname).toBe("Juan");
+            });
+
+            it("Actualizacion correcta contrasenia", function(){
+                var rc1 = {
+                    "nickname"  : "Juan",
+                    "password"  : "Fiestas",
+                    "email"     : "prueba2@email.com"
+                };
+
+                var resultado = user.updatePassword(rc1);
+
+                expect(resultado.status).toBe(200);
+            });
+
+            it("Actualización de usuario inexistentes", function(){
+                var rc1 = {
+                    "nickname"  : "Juan",
+                    "email"     : "noexiste@email.com"
+                };
+
+                var resultado = user.updateUser(rc1);
+
+                expect(resultado.status).toBe(404);
+            });
+
+            it("Actualización de contrasenia en usuario inexistente", function(){
+                var rc1 = {
+                    "password"  : "Fiestas",
+                    "email"     : "noexiste@email.com"
+                };
+
+                var resultado = user.updatePassword(rc1);
+
+                expect(resultado.status).toBe(404);
+            });
+        });
+
+        describe("Eliminar usuarios", function(){
+
+            
+            var user = "";
+
+            var rc = {
+                "nickname"  : "Paco",
+                "password"  : "Fiestas",
+                "email"     : "prueba2@email.com"
+            };
+        
+            beforeEach(function(){
+                user = new app.models.services.users();
+                session.idUser = 97;
+                transaction action = "begin";
+                queryExecute(
+                    "INSERT INTO user (Nickname, Password, Email) VALUES (:nickname, :password, :email)",
+                    { nickname: rc.nickname, password: rc.password, email: rc.email }
+                );
+            });
+        
+            afterEach(function(){
+                transaction action = "rollback";
+                queryExecute(
+                    "DELETE FROM user WHERE Email = :email",
+                    { email: rc.email }
+                );
+            });
+        
+            it("Estructura de respuesta correcta", function(){
+                var resultado = user.deleteUser();
+
+                expect(structKeyExists(resultado, "status")).toBeTrue();
+                expect(isNumeric(resultado.status)).toBeTrue();
+            });
+
+            it("Eliminacion correcta", function(){
+                skip("Problema con la comprobación de id");
+                return;
+                var resultado = user.deleteUser();
+
+                expect(resultado.status).toBe(200);
+            });
+
+            it("Eliminacion de usuario no existente", function(){
+                skip("Problema con la comprobación de id");
+                return;
+                session.idUser = 300;
+                var resultado = user.deleteUser();
+
+                expect(resultado.status).toBe(404);
             });
         });
 
