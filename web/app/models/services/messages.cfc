@@ -1,4 +1,13 @@
 component {
+    private struct function foundMissingKeys(struct rc, array requiredKeys){
+        for(var key in requiredKeys){
+            if(!structKeyExists(rc, key)){
+                return { found: true, message: "Falta el campo requerido: #key#" };
+            }
+        }
+        return { found: false };
+    }
+
     public function truncate(string texto) {
         if (len(texto) <= 60) return texto;
         var corte = 60;
@@ -17,16 +26,15 @@ component {
         return { status: statusCode, data: messages };
     }
 
-    public struct function getMessage(struct rc){
-        var statusCode = 200;
+    public struct function getMessage(string id){
         var message = queryExecute(
             "SELECT * FROM message WHERE IDMessage = :id",
-            { id: rc.id }
-        );
+            { id: arguments.id }
+        ); 
         if(message.recordCount == 0){
-            statusCode = 203;
+            return { status: 203 };
         }
-        return { status: statusCode, data: message };
+        return { status: 200, data: message };
     }
 
     public struct function getAllMessagesFromUser(){
@@ -58,22 +66,25 @@ component {
     }
 
     public struct function createMessage(struct rc){
-        var statusCode = 200;
-        if(rc.refRecipient == session.idUser){
+        var areThereMissingKeys = foundMissingKeys(rc, ["recipient", "subject", "body"]);
+        if(areThereMissingKeys.found){
+            return { status: 404 };
+        }
+        if(rc.recipient == session.idUser){
             return { status: 400};
         }
         var recipientExists = queryExecute(
             "SELECT * FROM user WHERE IDUser = :id",
-            { id: rc.refRecipient }
+            { id: rc.recipient }
         );
         if(recipientExists.recordCount == 0){
             return { status: 404};
         }
         queryExecute(
             "INSERT INTO message (refSender, refRecipient, Subject, Body) VALUES (:sender, :recipient, :subject, :body)",
-            { sender: session.idUser, recipient: rc.refRecipient, subject: rc.subject, body: rc.body }
+            { sender: session.idUser, recipient: rc.recipient, subject: rc.subject, body: rc.body }
         );
-        return { status: statusCode};
+        return { status: 200};
     }
 
     public struct function updateMessage(struct rc){
@@ -92,20 +103,19 @@ component {
         return { status: statusCode};
     }
 
-    public struct function deleteMessage(struct rc){
-        var statusCode = 200;
+    public struct function deleteMessage(string id){
         var exists = queryExecute(
             "SELECT * FROM message WHERE IDMessage = :id AND (refSender = :idUser OR refRecipient = :idUser)",
-            { id: rc.id, idUser: session.idUser }
+            { id: arguments.id, idUser: session.idUser }
         );
         if(exists.recordCount == 0){
             return { status: 404};
         }
         queryExecute(
             "DELETE FROM message WHERE IDMessage = :id",
-            { id: rc.id }
+            { id: arguments.id }
         );
-        return { status: statusCode};
+        return { status: 200};
     }
 
     public struct function markAsSeen(struct rc){
