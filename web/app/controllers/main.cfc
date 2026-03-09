@@ -44,15 +44,48 @@ component {
         rc.userService = userService;
     }
 
+    function bandejaSalida(struct rc) {
+        var messageService = new app.models.services.messages();
+        rc.mensajes = messageService.getAllMessagesSentFromUser().data;
+        rc.noLeidos = 0;
+        rc.messageService = messageService;
+        rc.esSalida = true;
+
+        var userService = new app.models.services.users();
+        rc.userService = userService;
+    }
+
     function viewMessage(struct rc) {
         var messageService = new app.models.services.messages();
-        var resultado = messageService.getMessageFromUser( rc.id );
+        var esSalida = structKeyExists(rc, "from") AND rc.from EQ "salida";
+        
+        if (esSalida) {
+            var resultado = messageService.getSentMessageFromUser(rc.id);
+        } else {
+            var resultado = messageService.getMessageFromUser(rc.id);
+            if (resultado.status EQ 200) {
+                messageService.markAsSeen(rc);
+            }
+        }
+
+        if (resultado.status NEQ 200) {
+            location(url="?action=main.home", addToken=false);
+            return;
+        }
+
         rc.mensaje = resultado.data;
+    }
+
+    function marcarTodosLeidos(struct rc) {
+       var messageService = new app.models.services.messages();
+        messageService.markAllAsSeen();
+        location(url="?action=main.home", addToken=false);
     }
 
     function listaContactos(struct rc){
         var contactService = new app.models.services.contacts();
         var userService = new app.models.services.users();
+        rc.userService = userService; 
         var idContactos = contactService.getAllContactsFromUser().data;
         var usuarios = [];
 
@@ -79,8 +112,6 @@ component {
     }
 
     function enviarMensaje(rc) {
-
-        // Convertimos idTo → recipient para el servicio
         if (structKeyExists(rc, "idTo")) {
             rc.recipient = rc.idTo;
         }

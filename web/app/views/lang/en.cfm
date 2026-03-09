@@ -1,6 +1,7 @@
 <cfset lang = {
     "iniciarSesion": "Log in",
     "usuario": "Username",
+    "email": "Email",
     "password": "Password",
     "bandeja": "Inbox",
     "mensajes": "messages",
@@ -13,6 +14,7 @@
     "responder": "Reply",
     "volverBandeja": "Back to inbox",
     "para": "To",
+    "de": "From",
     "cerrarSesion": "Log out",
     "idioma": "ES",
     "temaClaro": "Light mode",
@@ -21,5 +23,7 @@
     "mensaje": "Message",
     "escribeMensaje": "Type your message here...",
     "enviar": "Send",
-    "cancelar": "Cancel"
+    "cancelar": "Cancel",
+    "marcarTodosLeidos": "Check all as seem",
+    "bandejaSalida": "Messages sent"
 }>

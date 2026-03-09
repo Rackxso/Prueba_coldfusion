@@ -50,7 +50,9 @@
                    style="grid-template-columns: 44px 1fr auto;">
 
                     <div class="w-11 h-11 rounded-full flex items-center justify-center text-xs font-medium tracking-wide flex-shrink-0 border bg-paper-warm text-ink-soft border-line dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400">
-                        #uCase(left(user.Nickname[1], 1))#
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center text-xs font-medium tracking-wide flex-shrink-0 border bg-paper-warm text-ink-soft border-line dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400">
+                            #rc.userService.getInitials(user.Nickname[1])#
+                        </div>
                     </div>
 
                     <div class="min-w-0">

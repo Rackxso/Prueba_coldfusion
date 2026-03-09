@@ -37,11 +37,11 @@
         <div class="bg-white dark:bg-gray-800 border border-line dark:border-gray-700 rounded-2xl px-8 py-8 fade-up-delayed">
             <form method="post" action="?action=main.login">
                 <div class="mb-5">
-                    <label class="block text-xs font-medium text-ink dark:text-gray-300 mb-1.5">#lang.usuario#</label>
+                    <label class="block text-xs font-medium text-ink dark:text-gray-300 mb-1.5">#lang.email#</label>
                     <input type="text" name="usuario"
                            value="#usuarioValue#"
                            class="w-full border border-line dark:border-gray-600 rounded-lg px-4 py-2.5 text-sm text-ink dark:text-white bg-paper dark:bg-gray-700 outline-none transition-colors duration-200 focus:border-accent placeholder:text-ink-ghost dark:placeholder:text-gray-500"
-                           placeholder="#lang.usuario#">
+                           placeholder="#lang.email#">
                 </div>
                 <div class="mb-6">
                     <label class="block text-xs font-medium text-ink dark:text-gray-300 mb-1.5">#lang.password#</label>

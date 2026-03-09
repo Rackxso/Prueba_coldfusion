@@ -31,9 +31,12 @@
     <!--- Título + botones --->
     <div class="flex items-end justify-between flex-wrap gap-4 mb-8 fade-up">
         <div>
-            <h1 class="font-display text-4xl font-bold leading-none text-ink dark:text-white">#lang.bandeja#</h1>
+            <h1 class="font-display text-4xl font-bold leading-none text-ink dark:text-white">
+                #structKeyExists(rc, 'esSalida') ? lang.bandejaSalida : lang.bandeja#
+            </h1>
             <p class="text-xs text-ink-ghost dark:text-gray-400 font-light mt-1.5">
-                #rc.mensajes.recordCount# #lang.mensajes# &mdash; #rc.noLeidos# #lang.sinLeer#
+                #rc.mensajes.recordCount# #lang.mensajes#
+                #structKeyExists(rc, 'esSalida') ? '' : '&mdash; ' & rc.noLeidos & ' ' & lang.sinLeer#
             </p>
         </div>
         <div class="flex gap-3">
@@ -47,7 +50,7 @@
                 </svg>
                 #lang.verContactos#
             </a>
-            <a href="?action=main.mensaje"
+            <a href="?action=main.nuevoMensaje"
                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-[##a83a22] text-white transition-all duration-200 hover:bg-[##a83a22] hover:-translate-y-px hover:shadow-lg no-underline">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"/>
@@ -62,12 +65,24 @@
     <div class="bg-white dark:bg-gray-800 border border-line dark:border-gray-700 rounded-2xl overflow-hidden fade-up-delayed">
 
         <!--- Toolbar --->
-        <div class="flex items-center justify-end px-6 py-3.5 border-b border-line dark:border-gray-700">
+        <div class="flex items-center justify-between px-6 py-3.5 border-b border-line dark:border-gray-700">
+            <cfif NOT structKeyExists(rc, 'esSalida') AND rc.noLeidos GT 0>
+                <a href="?action=main.marcarTodosLeidos"
+                   class="inline-flex items-center gap-1.5 text-xs text-ink-ghost dark:text-gray-400 hover:text-ink dark:hover:text-gray-200 transition-colors duration-200 no-underline">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    #lang.marcarTodosLeidos#
+                </a>
+            <cfelse>
+                <span></span>
+            </cfif>
+
             <input type="text" placeholder="#lang.buscar#"
-            class="border border-line dark:border-gray-600 rounded-md px-3 py-1.5 text-xs text-ink dark:text-white bg-paper dark:bg-gray-700 w-48 outline-none transition-colors duration-200 focus:border-accent placeholder:text-ink-ghost dark:placeholder:text-gray-500">
+                class="border border-line dark:border-gray-600 rounded-md px-3 py-1.5 text-xs text-ink dark:text-white bg-paper dark:bg-gray-700 w-48 outline-none transition-colors duration-200 focus:border-accent placeholder:text-ink-ghost dark:placeholder:text-gray-500">
         </div>
 
-        <cfif #rc.mensajes.recordCount# EQ 0>
+        <cfif rc.mensajes.recordCount EQ 0>
             <div class="text-center py-16 px-8 text-ink-ghost dark:text-gray-500">
                 <svg class="mx-auto mb-3 opacity-30" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
@@ -77,30 +92,30 @@
             </div>
         <cfelse>
             <cfloop query="rc.mensajes">
-                <a href="?action=main.viewMessage&id=#rc.mensajes.IDMessage#"
-                    class="message-row #IIF(NOT rc.mensajes.Seen, DE('unread'), DE(''))# grid items-center gap-4 px-6 py-4 border-b border-line dark:border-gray-700 last:border-b-0 transition-colors duration-150 hover:bg-paper dark:hover:bg-gray-700 no-underline text-inherit"
+                <a href="?action=main.viewMessage&id=#rc.mensajes.IDMessage#&from=#rc.mensajes.refSender EQ session.idUser ? 'salida' : ''#"
+                    class="message-row #structKeyExists(rc, 'esSalida') ? '' : IIF(NOT rc.mensajes.Seen, DE('unread'), DE(''))# grid items-center gap-4 px-6 py-4 border-b border-line dark:border-gray-700 last:border-b-0 transition-colors duration-150 hover:bg-paper dark:hover:bg-gray-700 no-underline text-inherit"
                     style="grid-template-columns: 44px 1fr auto;">
 
                     <div class="w-11 h-11 rounded-full flex items-center justify-center text-xs font-medium tracking-wide flex-shrink-0 border
-                        #IIF(NOT rc.mensajes.Seen, DE('bg-accent-soft text-accent border-transparent'), DE('bg-paper-warm text-ink-soft border-line dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400'))#">
+                        #structKeyExists(rc, 'esSalida') ? 'bg-paper-warm text-ink-soft border-line dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400' : IIF(NOT rc.mensajes.Seen, DE('bg-accent-soft text-accent border-transparent'), DE('bg-paper-warm text-ink-soft border-line dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400'))#">
                         #rc.userService.getInitials(rc.mensajes.Nickname)#
                     </div>
 
                     <div class="min-w-0">
-                        <div class="text-sm mb-0.5 #IIF(NOT rc.mensajes.Seen, DE('font-semibold text-ink dark:text-white'), DE('font-medium text-ink-soft dark:text-gray-300'))#">
+                        <div class="text-sm mb-0.5 #structKeyExists(rc, 'esSalida') ? 'font-medium text-ink-soft dark:text-gray-300' : IIF(NOT rc.mensajes.Seen, DE('font-semibold text-ink dark:text-white'), DE('font-medium text-ink-soft dark:text-gray-300'))#">
                             #rc.mensajes.Nickname#
                         </div>
-                        <div class="text-xs mb-0.5 truncate #IIF(NOT rc.mensajes.Seen, DE('text-ink dark:text-gray-200 font-medium'), DE('text-ink-soft dark:text-gray-300'))#">
+                        <div class="text-xs mb-0.5 truncate #structKeyExists(rc, 'esSalida') ? 'text-ink-soft dark:text-gray-300' : IIF(NOT rc.mensajes.Seen, DE('text-ink dark:text-gray-200 font-medium'), DE('text-ink-soft dark:text-gray-300'))#">
                             #rc.mensajes.Subject#
                         </div>
                         <div class="text-xs text-ink-ghost dark:text-gray-500 truncate">#rc.messageService.truncate(rc.mensajes.Body)#</div>
                     </div>
 
                     <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
-                        <span class="text-xs whitespace-nowrap #IIF(NOT rc.mensajes.Seen, DE('text-accent font-medium'), DE('text-ink-ghost dark:text-gray-500'))#">
+                        <span class="text-xs whitespace-nowrap #structKeyExists(rc, 'esSalida') ? 'text-ink-ghost dark:text-gray-500' : IIF(NOT rc.mensajes.Seen, DE('text-accent font-medium'), DE('text-ink-ghost dark:text-gray-500'))#">
                             #dateTimeFormat(rc.mensajes.DateTime, "dd/MM/yyyy HH:mm")#
                         </span>
-                        <cfif NOT rc.mensajes.Seen>
+                        <cfif NOT structKeyExists(rc, 'esSalida') AND NOT rc.mensajes.Seen>
                             <div class="w-2 h-2 rounded-full bg-accent"></div>
                         </cfif>
                     </div>

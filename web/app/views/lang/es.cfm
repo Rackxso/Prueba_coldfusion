@@ -1,6 +1,7 @@
 <cfset lang = {
     "iniciarSesion": "Iniciar sesión",
     "usuario": "Usuario",
+    "email": "Correo electrónico",
     "password": "Contraseña",
     "bandeja": "Bandeja de entrada",
     "mensajes": "mensajes",
@@ -13,6 +14,7 @@
     "responder": "Responder",
     "volverBandeja": "Volver a la bandeja",
     "para": "Para",
+    "de": "De",
     "cerrarSesion": "Cerrar sesión",
     "idioma": "EN",
     "temaClaro": "Tema claro",
@@ -21,5 +23,8 @@
     "mensaje": "Mensaje",
     "escribeMensaje": "Escribe el mensaje aqui...",
     "enviar": "Enviar",
-    "cancelar": "Cancelar"
+    "cancelar": "Cancelar",
+    "marcarTodosLeidos": "Marcar todos como leidos",
+    "bandejaSalida": "Bandeja de Salida",
+    
 }>

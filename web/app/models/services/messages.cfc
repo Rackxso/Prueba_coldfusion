@@ -43,7 +43,7 @@ component {
             "SELECT m.*, u.Nickname
             FROM message m
             JOIN user u ON m.refSender = u.IDUser
-            WHERE m.refSender = :id OR m.refRecipient = :id
+            WHERE m.refRecipient = :id
             ORDER BY m.DateTime DESC",
             { id: session.idUser }
         );
@@ -53,14 +53,49 @@ component {
         return { status: statusCode, data: messages };
     }
 
-    public struct function getMessageFromUser(string id){
+    public struct function getAllMessagesSentFromUser(){
+        var statusCode = 200;
+        var messages = queryExecute(
+            "SELECT m.*, u.Nickname
+            FROM message m
+            JOIN user u ON m.refSender = u.IDUser
+            WHERE m.refSender = :id
+            ORDER BY m.DateTime DESC",
+            { id: session.idUser }
+        );
+        if(messages.recordCount == 0){
+            statusCode = 203;
+        }
+        return { status: statusCode, data: messages };
+    }
+
+    public struct function getMessageFromUser(required id) {
+    var statusCode = 200;
+    var message = queryExecute(
+        "SELECT m.*, u.Nickname
+        FROM message m
+        JOIN user u ON m.refSender = u.IDUser
+        WHERE m.IDMessage = :id AND m.refRecipient = :idUser",
+        { id: arguments.id, idUser: session.idUser }
+    );
+
+    if (message.recordCount == 0) {
+        return { status: 404 };
+    }
+    return { status: statusCode, data: message };
+}
+
+    public struct function getSentMessageFromUser(required id) {
         var statusCode = 200;
         var message = queryExecute(
-            "SELECT * FROM message WHERE IDMessage = :id AND refRecipient = :idUser",
-            { id: arguments.id, idUser: session.idUser }
+            "SELECT m.*, u.Nickname
+            FROM message m
+            JOIN user u ON m.refRecipient = u.IDUser
+            WHERE m.IDMessage = :id AND m.refSender = :idUser",
+            { id: id, idUser: session.idUser }
         );
-        if(message.recordCount == 0){
-            statusCode = 203;
+        if (message.recordCount == 0) {
+            return { status: 404 };
         }
         return { status: statusCode, data: message };
     }
@@ -145,7 +180,7 @@ component {
         }
         queryExecute(
             "UPDATE message SET Seen = 1 WHERE refRecipient = :idUser",
-            { idUser: idUser }
+            { idUser: session.idUser }
         );
         return { status: statusCode};
     }

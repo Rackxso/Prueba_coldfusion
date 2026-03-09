@@ -4,13 +4,40 @@
     <div class="font-display text-2xl tracking-tight text-ink dark:text-white">
         correo<span class="text-accent">.</span>
     </div>
+
+    <!--- Navegación bandeja entrada / salida --->
+    <cfif structKeyExists(session, "idUser")>
+        <nav class="flex items-center gap-1">
+            <cfset esEntrada = CGI.QUERY_STRING does not contain "bandejaSalida">
+            <cfset esSalidaNav = CGI.QUERY_STRING contains "bandejaSalida">
+
+            <a href="?action=main.home"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-colors duration-200 no-underline
+                      #esEntrada ? 'bg-accent text-white' : 'text-ink-soft dark:text-gray-400 hover:bg-paper dark:hover:bg-gray-700'#">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                #lang.bandeja#
+            </a>
+
+            <a href="?action=main.bandejaSalida"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-colors duration-200 no-underline
+                      #esSalidaNav ? 'bg-accent text-white' : 'text-ink-soft dark:text-gray-400 hover:bg-paper dark:hover:bg-gray-700'#">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+                #lang.bandejaSalida#
+            </a>
+        </nav>
+    </cfif>
+
     <div class="flex items-center gap-3 text-sm text-ink-soft dark:text-gray-400">
         <cfif structKeyExists(session, "idUser")>
-            <cfif structKeyExists(session, "idUser")>
-                <cfif structKeyExists(rc, "userNickname")>
-                    <span class="text-ink dark:text-gray-300">#rc.userNickname#</span>
-                    </cfif>
-                </cfif>
+            <cfif structKeyExists(rc, "userNickname")>
+                <span class="text-ink dark:text-gray-300">#rc.userNickname#</span>
+            </cfif>
 
             <!--- Menú ajustes --->
             <div class="relative" id="settingsMenu">
@@ -75,7 +102,6 @@
                     </a>
                 </div>
             </div>
-
         </cfif>
     </div>
 </header>
@@ -86,7 +112,6 @@
         dropdown.classList.toggle('hidden');
     }
 
-    // Cerrar al hacer click fuera
     document.addEventListener('click', function(e) {
         const menu = document.getElementById('settingsMenu');
         if (!menu.contains(e.target)) {
