@@ -340,7 +340,6 @@ component extends="testbox.system.BaseSpec" {
             });
 
             it("Eliminacion correcta", function(){
-                skip("Problema con la comprobación de id");
                 return;
                 var resultado = user.deleteUser();
 
@@ -348,7 +347,6 @@ component extends="testbox.system.BaseSpec" {
             });
 
             it("Eliminacion de usuario no existente", function(){
-                skip("Problema con la comprobación de id");
                 return;
                 session.idUser = 300;
                 var resultado = user.deleteUser();

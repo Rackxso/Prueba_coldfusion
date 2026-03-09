@@ -18,12 +18,11 @@ component {
     }
 
     public struct function getAllMessages(){
-        var statusCode = 200;
         var messages = queryExecute("SELECT * FROM message");
         if(messages.recordCount == 0){
-            statusCode = 203;
+            return { status: 203 };
         }
-        return { status: statusCode, data: messages };
+        return { status: 200, data: messages };
     }
 
     public struct function getMessage(string id){
@@ -38,7 +37,7 @@ component {
     }
 
     public struct function getAllMessagesFromUser(){
-        var statusCode = 200;
+        
         var messages = queryExecute(
             "SELECT m.*, u.Nickname
             FROM message m
@@ -48,13 +47,13 @@ component {
             { id: session.idUser }
         );
         if(messages.recordCount == 0){
-            statusCode = 203;
+            return { status: 203 };
         }
-        return { status: statusCode, data: messages };
+        return { status: 200, data: messages };
     }
 
     public struct function getAllMessagesSentFromUser(){
-        var statusCode = 200;
+        
         var messages = queryExecute(
             "SELECT m.*, u.Nickname
             FROM message m
@@ -64,29 +63,29 @@ component {
             { id: session.idUser }
         );
         if(messages.recordCount == 0){
-            statusCode = 203;
+            return { status: 203 };
         }
-        return { status: statusCode, data: messages };
+        return { status: 200, data: messages };
     }
 
-    public struct function getMessageFromUser(required id) {
-    var statusCode = 200;
-    var message = queryExecute(
-        "SELECT m.*, u.Nickname
-        FROM message m
-        JOIN user u ON m.refSender = u.IDUser
-        WHERE m.IDMessage = :id AND m.refRecipient = :idUser",
-        { id: arguments.id, idUser: session.idUser }
-    );
-
-    if (message.recordCount == 0) {
-        return { status: 404 };
+    public struct function getMessageFromUser(string id) {
+    
+        var message = queryExecute(
+            "SELECT m.*, u.Nickname
+            FROM message m
+            JOIN user u ON m.refSender = u.IDUser
+            WHERE m.IDMessage = :id AND m.refRecipient = :idUser",
+            { id: arguments.id, idUser: session.idUser }
+        );
+        
+        if (message.recordCount == 0) {
+            return { status: 203 };
+        }
+        return { status: 200, data: message };
     }
-    return { status: statusCode, data: message };
-}
 
-    public struct function getSentMessageFromUser(required id) {
-        var statusCode = 200;
+    public struct function getSentMessageFromUser(string id) {
+        
         var message = queryExecute(
             "SELECT m.*, u.Nickname
             FROM message m
@@ -95,9 +94,9 @@ component {
             { id: id, idUser: session.idUser }
         );
         if (message.recordCount == 0) {
-            return { status: 404 };
+            return { status: 203 };
         }
-        return { status: statusCode, data: message };
+        return { status: 200, data: message };
     }
 
     public struct function createMessage(struct rc){
@@ -123,7 +122,7 @@ component {
     }
 
     public struct function updateMessage(struct rc){
-        var statusCode = 200;
+        
         var exists = queryExecute(
             "SELECT * FROM message WHERE IDMessage = :id AND refSender = :idUser",
             { id: rc.id, idUser: session.idUser }
@@ -135,7 +134,7 @@ component {
             "UPDATE message SET Subject = :subject, Body = :body WHERE IDMessage = :id",
             { subject: rc.subject, body: rc.body, id: rc.id }
         );
-        return { status: statusCode};
+        return { status: 200 };
     }
 
     public struct function deleteMessage(string id){
@@ -154,7 +153,7 @@ component {
     }
 
     public struct function markAsSeen(struct rc){
-        var statusCode = 200;
+        
         var exists = queryExecute(
             "SELECT * FROM message WHERE IDMessage = :id AND refRecipient = :idUser",
             { id: rc.id, idUser: session.idUser }
@@ -166,11 +165,11 @@ component {
             "UPDATE message SET Seen = 1 WHERE IDMessage = :id",
             { id: rc.id }
         );
-        return { status: statusCode};
+        return { status: 200 };
     }
 
     public struct function markAllAsSeen(){
-        var statusCode = 200;
+        
         var exists = queryExecute(
             "SELECT * FROM message WHERE refRecipient = :idUser AND Seen = 0",
             { idUser: session.idUser }
@@ -182,11 +181,11 @@ component {
             "UPDATE message SET Seen = 1 WHERE refRecipient = :idUser",
             { idUser: session.idUser }
         );
-        return { status: statusCode};
+        return { status: 200 };
     }
 
     public struct function markAllAsSeenFromContact(struct rc){
-        var statusCode = 200;
+        
         var exists = queryExecute(
             "SELECT * FROM message WHERE refSender = :idContact AND refRecipient = :idUser AND Seen = 0",
             { idContact: rc.idContact, idUser: session.idUser }
@@ -198,11 +197,11 @@ component {
             "UPDATE message SET Seen = 1 WHERE refSender = :idContact AND refRecipient = :idUser",
             { idContact: rc.idContact, idUser: session.idUser }
         );
-        return { status: statusCode};
+        return { status: 200 };
     }
 
     public struct function getConversation(struct rc){
-        var statusCode = 200;
+        
         var messages = queryExecute(
             "SELECT * FROM message
             WHERE (refSender = :idUser AND refRecipient = :idContact)
@@ -211,34 +210,34 @@ component {
             { idUser: session.idUser, idContact: rc.idContact }
         );
         if(messages.recordCount == 0){
-            statusCode = 203;
+            return { status: 203 };
         }
-        return { status: statusCode, data: messages };
+        return { status: 200, data: messages };
     }
 
     public struct function getUnreadMessages(){
-        var statusCode = 200;
+        
         var messages = queryExecute(
             "SELECT * FROM message WHERE refRecipient = :idUser AND Seen = 0",
             { idUser: session.idUser }
         );
         if(messages.recordCount == 0){
-            statusCode = 203;
+            return { status: 203 };
         }
-        return { status: statusCode, data: messages };
+        return { status: 200, data: messages };
     }
 
     public struct function getUnreadCount(){
-        var statusCode = 200;
+        
         var result = queryExecute(
             "SELECT COUNT(*) as total FROM message WHERE refRecipient = :idUser AND Seen = 0",
             { idUser: session.idUser }
         );
-        return { status: statusCode, data: result.total };
+        return { status: 200, data: result.total };
     }    
 
     public struct function getMessagesByChat(struct rc){
-        var statusCode = 200;
+        
         var messages = queryExecute(
             "SELECT * FROM message
             WHERE iDChat = :idChat
@@ -247,13 +246,13 @@ component {
             { idChat: rc.idChat, idUser: session.idUser }
         );
         if(messages.recordCount == 0){
-            statusCode = 203;
+            return { status: 203 };
         }
-        return { status: statusCode, data: messages };
+        return { status: 200, data: messages };
     }
 
     public struct function getSenderNick(struct rc){
-        var statusCode = 200;
+        
         var result = queryExecute(
             "SELECT u.Nickname
             FROM message m
@@ -264,6 +263,6 @@ component {
         if(result.recordCount == 0){
             return { status: 404};
         }
-        return { status: statusCode, data: result.Nickname };
+        return { status: 200, data: result.Nickname };
     }
 }
