@@ -329,6 +329,7 @@ component extends="testbox.system.BaseSpec" {
         
             var msg = "";
             var testMsgId = 0;
+            var rc = {};
 
             beforeEach(function(){
                 session.idUser = 1;
@@ -338,6 +339,9 @@ component extends="testbox.system.BaseSpec" {
                     "INSERT INTO message (refSender, refRecipient, Subject, Body, Seen) VALUES (2, 1, 'Test seen', 'Cuerpo test', 0)"
                 );
                 testMsgId = queryExecute("SELECT LAST_INSERT_ID() as lastId").lastId;
+                rc = {
+                    "id": testMsgId
+                }
             });
         
             afterEach(function(){
@@ -347,19 +351,31 @@ component extends="testbox.system.BaseSpec" {
         
             it("Estructura de respuesta correcta", function(){
                 transaction {
-                    expect(True).toBeFalse();
+                    var resultado = msg.markAsSeen(rc);
+
+                    expect( isStruct( resultado ) ).toBeTrue();
+
+                    expect( structKeyExists( resultado, "status" ) ).toBeTrue();
+                    expect( IsNumeric( resultado.status ) ).toBeTrue();
                 }
             });
             
             it("Mensaje modificado con exito", function(){
                 transaction {
-                    expect(True).toBeFalse();
+                    var resultado = msg.markAsSeen(rc);
+
+                    expect(resultado.status).toBe(200);
                 }
             });
             
             it("No existe mensaje", function(){
                 transaction {
-                    expect(True).toBeFalse();
+                    rc = {
+                        "id": 0
+                    }
+                    var resultado = msg.markAsSeen(rc);
+
+                    expect(resultado.status).toBe(404);
                 }
             });
         });
@@ -388,24 +404,33 @@ component extends="testbox.system.BaseSpec" {
         
             it("Estructura de respuesta correcta", function(){
                 transaction {
-                    expect(True).toBeFalse();
+                    var resultado = msg.markAllAsSeen();
+
+                    expect( isStruct( resultado ) ).toBeTrue();
+
+                    expect( structKeyExists( resultado, "status" ) ).toBeTrue();
+                    expect( IsNumeric( resultado.status ) ).toBeTrue();
                 }
             });
             
             it("Mensajes modificados con exito", function(){
                 transaction {
-                    var resultado = queryExecute(
+                    var resultado = msg.markAllAsSeen();
+                    var comprobacion = queryExecute(
                         "SELECT COUNT(*) as total FROM message WHERE refRecipient = :id AND Seen = 0", 
-                        { id: session.idUser 
-                    });
-                    expect(True).toBeFalse();
+                        { id: session.idUser }
+                    ).total;
+                    expect(resultado.status).toBe(200);
+                    expect(comprobacion).toBe(0);
                 }
             });
             
             it("No existe mensajes sin leer", function(){
                 transaction {
                     queryExecute("UPDATE message SET Seen = 1 WHERE refRecipient = :id", { id: session.idUser });
-                    expect(True).toBeFalse();
+                    var resultado = msg.markAllAsSeen();
+                    
+                    expect(resultado.status).toBe(203);
                 }
             });
         });
@@ -433,14 +458,25 @@ component extends="testbox.system.BaseSpec" {
         
             it("Estructura de respuesta correcta", function(){
                 transaction {
-                    expect(True).toBeFalse();
+                    var resultado = msg.getUnreadCount();
+
+                    expect( isStruct( resultado ) ).toBeTrue();
+
+                    expect( structKeyExists( resultado, "status" ) ).toBeTrue();
+                    expect( IsNumeric( resultado.status ) ).toBeTrue();
+
+                    expect( structKeyExists( resultado, "data" ) ).toBeTrue();
+                    expect( IsNumeric( resultado.data ) ).toBeTrue();
                 }
             });
         
             it("El numero es correcto", function(){
                 transaction {
                     var comprobacion = queryExecute("SELECT COUNT(*) as total FROM message WHERE refRecipient = 1 AND Seen = 0").total;
-                    expect(True).toBeFalse();
+                    var resultado = msg.getUnreadCount();
+
+                    expect(resultado.status).toBe(200)
+                    expect(resultado.data).toBe(comprobacion)
                 }
             });
         });
