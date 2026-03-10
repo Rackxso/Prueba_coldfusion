@@ -73,10 +73,11 @@ component {
             return;
         }
     
-        var mensajesChat = messageService.getMessagesByChat({iDChat: resultado.data.iDChat})
 
-        rc.mensaje = resultado.data;        
-
+        rc.mensajes = messageService.getMessagesByChat( { idChat: resultado.data.idChat } ).data;    
+        rc.esSalida = esSalida;
+        rc.contacto = resultado.data.Nickname;
+        rc.idChat   = resultado.data.idChat;
     }
 
     function marcarTodosLeidos(struct rc) {

@@ -29,8 +29,18 @@ component extends="framework.one" {
         controllersFolder : "app/controllers",
         layoutsFolder     : "app/layouts",
         viewsFolder       : "app/views",
-        baseURL           : "rewrite"
+        baseURL           : "rewrite",
+        preflightOptions  : false
     };
+
+    function setupRequest() {
+        var accionActual     = structKeyExists( url, 'action' ) ? url.action : 'main.login';
+        var accionesPublicas = [ 'main.login', 'main.toggleLang', 'main.toggleTheme' ];
+
+        if ( NOT structKeyExists( session, 'idUser' ) AND NOT arrayContains( accionesPublicas, accionActual ) ) {
+            location( url="?action=main.login", addToken=false );
+        }
+    }
 
     function onSessionStart() {
         session.lang  = "es";
