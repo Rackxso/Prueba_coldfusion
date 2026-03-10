@@ -72,8 +72,11 @@ component {
             location(url="?action=main.home", addToken=false);
             return;
         }
+    
+        var mensajesChat = messageService.getMessagesByChat({iDChat: resultado.data.iDChat})
 
-        rc.mensaje = resultado.data;
+        rc.mensaje = resultado.data;        
+
     }
 
     function marcarTodosLeidos(struct rc) {

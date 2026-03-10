@@ -168,49 +168,6 @@ component {
         return { status: 200 };
     }
 
-    public struct function markAllAsSeenFromContact(struct rc){
-        
-        var exists = queryExecute(
-            "SELECT * FROM message WHERE refSender = :idContact AND refRecipient = :idUser AND Seen = 0",
-            { idContact: rc.idContact, idUser: session.idUser }
-        );
-        if(exists.recordCount == 0){
-            return { status: 203};
-        }
-        queryExecute(
-            "UPDATE message SET Seen = 1 WHERE refSender = :idContact AND refRecipient = :idUser",
-            { idContact: rc.idContact, idUser: session.idUser }
-        );
-        return { status: 200 };
-    }
-
-    public struct function getConversation(struct rc){
-        
-        var messages = queryExecute(
-            "SELECT * FROM message
-            WHERE (refSender = :idUser AND refRecipient = :idContact)
-            OR (refSender = :idContact AND refRecipient = :idUser)
-            ORDER BY DateTime ASC",
-            { idUser: session.idUser, idContact: rc.idContact }
-        );
-        if(messages.recordCount == 0){
-            return { status: 203 };
-        }
-        return { status: 200, data: messages };
-    }
-
-    public struct function getUnreadMessages(){
-        
-        var messages = queryExecute(
-            "SELECT * FROM message WHERE refRecipient = :idUser AND Seen = 0",
-            { idUser: session.idUser }
-        );
-        if(messages.recordCount == 0){
-            return { status: 203 };
-        }
-        return { status: 200, data: messages };
-    }
-
     public struct function getUnreadCount(){
         
         var result = queryExecute(
@@ -233,20 +190,5 @@ component {
             return { status: 203 };
         }
         return { status: 200, data: messages };
-    }
-
-    public struct function getSenderNick(struct rc){
-        
-        var result = queryExecute(
-            "SELECT u.Nickname
-            FROM message m
-            JOIN user u ON m.refSender = u.IDUser
-            WHERE m.IDMessage = :id",
-            { id: rc.idMessage }
-        );
-        if(result.recordCount == 0){
-            return { status: 404};
-        }
-        return { status: 200, data: result.Nickname };
     }
 }

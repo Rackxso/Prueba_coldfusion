@@ -8,8 +8,8 @@
     <!--- Navegación bandeja entrada / salida --->
     <cfif structKeyExists(session, "idUser")>
         <nav class="flex items-center gap-1">
-            <cfset esEntrada = CGI.QUERY_STRING does not contain "bandejaSalida">
-            <cfset esSalidaNav = CGI.QUERY_STRING contains "bandejaSalida">
+            <cfset esEntrada = request.action EQ "main.home">
+            <cfset esSalidaNav = request.action EQ "main.bandejaSalida">
 
             <a href="?action=main.home"
                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-colors duration-200 no-underline
