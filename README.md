@@ -19,7 +19,7 @@ Asegúrate de tener instalado lo siguiente:
 
 - [Java JDK 11+](https://adoptium.net/)
 - [CommandBox](https://www.ortussolutions.com/products/commandbox#download)
-- [ColdFusion 2021+](https://www.adobe.com/products/coldfusion-family.html) o [Lucee](https://download.lucee.org/)
+- [Lucee](https://download.lucee.org/)
 - [MySQL 8+](https://dev.mysql.com/downloads/)
 
 ---
@@ -44,7 +44,7 @@ cd correo
    ```sql
    CREATE DATABASE correo;
    USE correo;
-   SOURCE schema.sql;
+   SOURCE db_schema.sql;
    ```
 
 3. Asegúrate de que las credenciales de conexión en la aplicación apuntan a tu instancia de MySQL.
@@ -92,4 +92,5 @@ correo/
 ## 👤 Autor
 
 Desarrollado por [Tu Nombre](https://github.com/tu-usuario).
+
 
