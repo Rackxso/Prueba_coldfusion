@@ -88,6 +88,7 @@ component extends="testbox.system.BaseSpec" {
             var msg = "";
 
             beforeEach(function(){
+                session.idUser = 1;
                 msg = new app.models.services.messages();
             });
 

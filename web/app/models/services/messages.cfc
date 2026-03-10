@@ -121,22 +121,6 @@ component {
         return { status: 200};
     }
 
-    public struct function updateMessage(struct rc){
-        
-        var exists = queryExecute(
-            "SELECT * FROM message WHERE IDMessage = :id AND refSender = :idUser",
-            { id: rc.id, idUser: session.idUser }
-        );
-        if(exists.recordCount == 0){
-            return { status: 404};
-        }
-        queryExecute(
-            "UPDATE message SET Subject = :subject, Body = :body WHERE IDMessage = :id",
-            { subject: rc.subject, body: rc.body, id: rc.id }
-        );
-        return { status: 200 };
-    }
-
     public struct function deleteMessage(string id){
         var exists = queryExecute(
             "SELECT * FROM message WHERE IDMessage = :id AND (refSender = :idUser OR refRecipient = :idUser)",
