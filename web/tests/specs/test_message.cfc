@@ -324,53 +324,101 @@ component extends="testbox.system.BaseSpec" {
                 }
             });
         });
+
+        describe("Marcar mensaje del usuario como visto", function(){
+        
+            beforeEach(function(){
+                session.idUser = 1;
+                transaction action = "begin";
+            });
+        
+            afterEach(function(){
+                transaction action = "rollback";
+            });
+        
+            it("Estructura de respuesta correcta", function(){
+                expect(True).toBeFalse();
+            });
+            
+            it("Mensaje modificado con exito", function(){
+                expect(True).toBeFalse();
+            });
+            
+            it("No existe mensaje", function(){
+                expect(True).toBeFalse();
+            });
+        });
+
+        describe("Marcar todos los mensajes del usuario como vistos", function(){
+        
+            beforeEach(function(){
+                session.idUser = 1;
+                transaction action = "begin";
+            });
+        
+            afterEach(function(){
+                transaction action = "rollback";
+            });
+        
+            it("Estructura de respuesta correcta", function(){
+                expect(True).toBeFalse();
+            });
+            
+            it("Mensajes modificados con exito", function(){
+                expect(True).toBeFalse();
+            });
+            
+            it("No existe mensajes sin leer", function(){
+                expect(True).toBeFalse();
+            });
+        });
+
+        describe("Recoger la cantidad de mensajes sin leer", function(){
+        
+            beforeEach(function(){
+                session.idUser = 1;
+                transaction action = "begin";
+            });
+        
+            afterEach(function(){
+                transaction action = "rollback";
+            });
+        
+            it("Estructura de respuesta correcta", function(){
+                expect(True).toBeFalse();
+            });
+        
+            it("El numero es correcto", function(){
+                expect(True).toBeFalse();
+            });
+        });
+        
+        describe("Carga de mensajes segun chat", function(){
+        
+            beforeEach(function(){
+                session.idUser = 1;
+                transaction action = "begin";
+            });
+        
+            afterEach(function(){
+                transaction action = "rollback";
+            });
+        
+            it("Estructura de respuesta correcta", function(){
+                expect(True).toBeFalse();
+            });
+        
+            it("Existen mensajes en el chat", function(){
+                expect(True).toBeFalse();
+            });
+
+            it("No existen mensajes en el chat", function(){
+                expect(True).toBeFalse();
+            });
+
+            it("No existe el chat", function(){
+                expect(True).toBeFalse();
+            });
+        });
     }
 }
-
-/*
-
-    updateMessage
-        Estructura de respuesta correcta
-        Actualización correcta
-        Mensaje no existe o no es del usuario (devuelve 404)
-        Campos requeridos ausentes
-
-    markAsSeen
-        Estructura de respuesta correcta
-        Marca correctamente como leído
-        Mensaje no existe o no eres destinatario (devuelve 404)
-
-    markAllAsSeen
-        Marca todos como leídos correctamente
-        Sin mensajes sin leer devuelve 203
-        Hay un bug en la función — usa idUser en el UPDATE en lugar de session.idUser
-
-    markAllAsSeenFromContact
-        Marca como leídos los mensajes de un contacto específico
-        Sin mensajes sin leer de ese contacto devuelve 203
-
-    getConversation
-        Estructura de respuesta correcta
-        Devuelve mensajes en orden ASC
-        Sin conversación devuelve 203
-
-    getUnreadMessages
-        Estructura de respuesta correcta
-        Devuelve solo mensajes no leídos del usuario
-        Sin mensajes no leídos devuelve 203
-
-    getUnreadCount
-        Estructura de respuesta correcta
-        El contador es numérico
-        Devuelve el número correcto de no leídos
-
-    getMessagesByChat
-        Estructura de respuesta correcta
-        Devuelve mensajes del chat correcto
-        Chat sin mensajes devuelve 203
-
-    getSenderNick
-        Estructura de respuesta correcta
-        Devuelve el nickname correcto
-        Mensaje inexistente devuelve 404
-*/
