@@ -114,9 +114,13 @@ component {
         if(recipientExists.recordCount == 0){
             return { status: 404};
         }
+        var nextChat = queryExecute(
+            "SELECT COALESCE(MAX(iDChat), 0) + 1 AS nextId FROM message"
+        );
+
         queryExecute(
-            "INSERT INTO message (refSender, refRecipient, Subject, Body) VALUES (:sender, :recipient, :subject, :body)",
-            { sender: session.idUser, recipient: rc.recipient, subject: rc.subject, body: rc.body }
+            "INSERT INTO message (refSender, refRecipient, Subject, Body, iDChat) VALUES (:sender, :recipient, :subject, :body, :idChat)",
+            { sender: session.idUser, recipient: rc.recipient, subject: rc.subject, body: rc.body, idChat: nextChat.nextId }
         );
         return { status: 200};
     }
