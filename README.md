@@ -91,6 +91,7 @@ correo/
 
 ## 👤 Autor
 
-Desarrollado por [Tu Nombre](https://github.com/tu-usuario).
+Desarrollado por Óscar Ureña y Asier Belmonte
+
 
 
