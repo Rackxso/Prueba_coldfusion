@@ -327,97 +327,169 @@ component extends="testbox.system.BaseSpec" {
 
         describe("Marcar mensaje del usuario como visto", function(){
         
+            var msg = "";
+            var testMsgId = 0;
+
             beforeEach(function(){
                 session.idUser = 1;
+                msg = new app.models.services.messages();
                 transaction action = "begin";
+                queryExecute(
+                    "INSERT INTO message (refSender, refRecipient, Subject, Body, Seen) VALUES (2, 1, 'Test seen', 'Cuerpo test', 0)"
+                );
+                testMsgId = queryExecute("SELECT LAST_INSERT_ID() as lastId").lastId;
             });
         
             afterEach(function(){
                 transaction action = "rollback";
+                queryExecute("DELETE FROM message WHERE IDMessage = :id", { id: testMsgId })
             });
         
             it("Estructura de respuesta correcta", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    expect(True).toBeFalse();
+                }
             });
             
             it("Mensaje modificado con exito", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    expect(True).toBeFalse();
+                }
             });
             
             it("No existe mensaje", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    expect(True).toBeFalse();
+                }
             });
         });
 
         describe("Marcar todos los mensajes del usuario como vistos", function(){
         
+            var msg = "";
+
             beforeEach(function(){
                 session.idUser = 1;
+                msg = new app.models.services.messages();
                 transaction action = "begin";
+                queryExecute(
+                    "INSERT INTO message (IDMessage, refSender, refRecipient, Subject, Body, Seen) VALUES 
+                    (997, 2, 1, 'Test seen 1', 'Cuerpo test', 0),
+                    (998, 3, 1, 'Test seen 2', 'Cuerpo test', 0),
+                    (999, 4, 1, 'Test seen 3', 'Cuerpo test', 0);
+                    "
+                );
             });
         
             afterEach(function(){
                 transaction action = "rollback";
+                queryExecute("DELETE FROM message WHERE IDMessage in(997, 998, 999)");
             });
         
             it("Estructura de respuesta correcta", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    expect(True).toBeFalse();
+                }
             });
             
             it("Mensajes modificados con exito", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    var resultado = queryExecute(
+                        "SELECT COUNT(*) as total FROM message WHERE refRecipient = :id AND Seen = 0", 
+                        { id: session.idUser 
+                    });
+                    expect(True).toBeFalse();
+                }
             });
             
             it("No existe mensajes sin leer", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    queryExecute("UPDATE message SET Seen = 1 WHERE refRecipient = :id", { id: session.idUser });
+                    expect(True).toBeFalse();
+                }
             });
         });
 
         describe("Recoger la cantidad de mensajes sin leer", function(){
         
+            var msg = "";
+
             beforeEach(function(){
                 session.idUser = 1;
+                msg = new app.models.services.messages();
                 transaction action = "begin";
+                queryExecute(
+                    "INSERT INTO message (IDMessage, refSender, refRecipient, Subject, Body, Seen) VALUES 
+                    (998, 2, 1, 'Test unread 1', 'Cuerpo test', 0),
+                    (999, 3, 1, 'Test unread 2', 'Cuerpo test', 0);
+                    "
+                );
             });
         
             afterEach(function(){
                 transaction action = "rollback";
+                queryExecute("DELETE FROM message WHERE IDMessage in(998, 999)");
             });
         
             it("Estructura de respuesta correcta", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    expect(True).toBeFalse();
+                }
             });
         
             it("El numero es correcto", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    var comprobacion = queryExecute("SELECT COUNT(*) as total FROM message WHERE refRecipient = 1 AND Seen = 0").total;
+                    expect(True).toBeFalse();
+                }
             });
         });
         
         describe("Carga de mensajes segun chat", function(){
         
+            var msg="";
+            var testChatId = 0;
+
             beforeEach(function(){
                 session.idUser = 1;
+                msg = new app.models.services.messages();
                 transaction action = "begin";
+                queryExecute("
+                    INSERT INTO message (idMessage, refSender, refRecipient, Subject, Body, iDChat) VALUES 
+                    (998, 2, 1, 'Test chat 1', 'Cuerpo test', 999),
+                    (999, 1, 2, 'Test chat 2', 'Cuerpo test', 999);
+                    "
+                );
+
             });
         
             afterEach(function(){
                 transaction action = "rollback";
+                queryExecute("DELETE FROM message WHERE IDMessage in(998, 999)");
             });
         
             it("Estructura de respuesta correcta", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    expect(True).toBeFalse();
+                }
             });
         
             it("Existen mensajes en el chat", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    expect(True).toBeFalse();
+                }
             });
 
             it("No existen mensajes en el chat", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    expect(True).toBeFalse();
+                }
             });
 
             it("No existe el chat", function(){
-                expect(True).toBeFalse();
+                transaction {
+                    expect(True).toBeFalse();
+                }
             });
         });
     }
