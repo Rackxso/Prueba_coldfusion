@@ -76,35 +76,6 @@ component {
         return { status: 200 };
     }
 
-    public struct function updateContact( struct rc ){
-        var areThereMissingKeys = findMissingKeys(rc, ["idContact", "email"]);
-        if(areThereMissingKeys.found){
-            return { status: 404 };
-        }
-
-        var exists = queryExecute(
-            "SELECT * FROM contact WHERE idUser = :idUser AND idContact = :idContact",
-            { idUser: session.idUser, idContact: rc.idContact }
-        );
-        if( exists.recordCount == 0 ){
-            return { status: 404 };
-        }
-        
-        var newUser = queryExecute(
-            "SELECT * FROM user WHERE Email = :email",
-            { email: rc.email }
-        );
-        if( newUser.recordCount == 0 ){
-            return { status: 404 };
-        }
-
-        queryExecute(
-            "UPDATE contact SET idContact = :newIdContact WHERE idUser = :idUser AND idContact = :idContact",
-            { idUser: session.idUser, idContact: rc.idContact, newIdContact: newUser.IDUser }
-        );
-
-        return { status: 200 };
-    }
 
     public struct function deleteContact( struct rc ){
         var areThereMissingKeys = findMissingKeys(rc, ["idContact"]);

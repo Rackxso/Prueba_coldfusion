@@ -516,7 +516,7 @@ component extends="testbox.system.BaseSpec" {
             });
 
             it("Estructura de respuesta correcta con mensajes vacíos", function(){
-                var resultado = msg.getMessagesByChat(rc);
+                var resultado = msg.getMessagesByChat({idChat: 400});
 
                 expect(structKeyExists(resultado, "status")).tobeTrue();
                 expect(IsNumeric(resultado.status)).tobeTrue();
