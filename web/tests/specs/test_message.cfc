@@ -484,7 +484,9 @@ component extends="testbox.system.BaseSpec" {
         describe("Carga de mensajes segun chat", function(){
         
             var msg="";
-            var testChatId = 0;
+            var rc = {
+                    "idChat": 1,
+                }
 
             beforeEach(function(){
                 session.idUser = 1;
@@ -505,27 +507,39 @@ component extends="testbox.system.BaseSpec" {
             });
         
             it("Estructura de respuesta correcta", function(){
-                transaction {
-                    expect(True).toBeFalse();
-                }
+                var resultado = msg.getMessagesByChat(rc);
+
+                expect(structKeyExists(resultado, "status")).tobeTrue();
+                expect(IsNumeric(resultado.status)).tobeTrue();
+                expect(structKeyExists(resultado, "data")).tobeTrue();
+                expect(IsQuery(resultado.data)).tobeTrue();
+            });
+
+            it("Estructura de respuesta correcta con mensajes vacíos", function(){
+                var resultado = msg.getMessagesByChat(rc);
+
+                expect(structKeyExists(resultado, "status")).tobeTrue();
+                expect(IsNumeric(resultado.status)).tobeTrue();
+                expect(structKeyExists(resultado, "data")).toBeFalse();
             });
         
             it("Existen mensajes en el chat", function(){
-                transaction {
-                    expect(True).toBeFalse();
-                }
+                var resultado = msg.getMessagesByChat(rc);
+
+                expect(resultado.status).toBe(200);
+                expect(resultado.data.recordCount).toBeGT(0);
             });
 
             it("No existen mensajes en el chat", function(){
-                transaction {
-                    expect(True).toBeFalse();
-                }
+                var resultado = msg.getMessagesByChat({idChat: 400});
+
+                expect(resultado.status).toBe(203);
             });
 
             it("No existe el chat", function(){
-                transaction {
-                    expect(True).toBeFalse();
-                }
+                var resultado = msg.getMessagesByChat({idChat: 400});
+
+                expect(resultado.status).toBe(203);
             });
         });
     }
