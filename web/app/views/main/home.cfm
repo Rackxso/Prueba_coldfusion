@@ -123,7 +123,49 @@
                 </a>
             </cfloop>
         </cfif>
+        <cfif structKeyExists(rc, 'totalPages') AND rc.totalPages GT 1>
+            <cfset rangoInicio = max(1, rc.page - 2)>
+            <cfset rangoFin    = min(rc.totalPages, rc.page + 2)>
 
+            <div class="flex items-center justify-between px-6 py-4 border-t border-line dark:border-gray-700">
+
+                <!--- Flecha izquierda --->
+                <cfif rc.page GT 1>
+                    <a href="?action=main.home&page=#rc.page - 1#"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-line dark:border-gray-700 text-sm text-ink-ghost dark:text-gray-400 hover:border-ink dark:hover:border-gray-400 transition no-underline">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                    </a>
+                <cfelse>
+                    <div class="w-8 h-8"></div>
+                </cfif>
+
+                <!--- Números centrados --->
+                <div class="flex items-center gap-2">
+                    <cfloop from="#rangoInicio#" to="#rangoFin#" index="i">
+                        <a href="?action=main.home&page=#i#"
+                        class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm transition no-underline
+                                #i EQ rc.page ? 'bg-[##a83a22] text-white' : 'border border-line dark:border-gray-700 text-ink-ghost dark:text-gray-400 hover:border-ink dark:hover:border-gray-400'#">
+                            #i#
+                        </a>
+                    </cfloop>
+                </div>
+
+                <!--- Flecha derecha --->
+                <cfif rc.page LT rc.totalPages>
+                    <a href="?action=main.home&page=#rc.page + 1#"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-line dark:border-gray-700 text-sm text-ink-ghost dark:text-gray-400 hover:border-ink dark:hover:border-gray-400 transition no-underline">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </a>
+                <cfelse>
+                    <div class="w-8 h-8"></div>
+                </cfif>
+
+            </div>
+        </cfif>
     </div>
 </div>
 </cfoutput>

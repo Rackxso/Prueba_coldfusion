@@ -33,15 +33,25 @@ component {
         location( url="?action=#returnTo#", addToken=false );
     }
 
-    function home(struct rc) {
+    function home( struct rc ) {
         var messageService = new app.models.services.messages();
-        rc.mensajes = messageService.getAllMessagesFromUser().data;
-        rc.noLeidos = messageService.getUnreadCount().data;
-        rc.messageService = messageService;
+        var page = structKeyExists( rc, 'page' ) ? rc.page : 1;
 
-        var userService = new app.models.services.users();
-        rc.userNickname = userService.getCurrentUserNickname().data.Nickname; 
-        rc.userService = userService;
+        var resultado = messageService.getAllMessagesFromUser( page );
+        var noLeidos  = messageService.getUnreadCount();
+
+        if ( resultado.status EQ 200 ) {
+            rc.mensajes    = resultado.data;
+            rc.page        = resultado.page;
+            rc.totalPages  = resultado.totalPages;
+        } else {
+            rc.mensajes    = queryNew("");
+            rc.page        = 1;
+            rc.totalPages  = 1;
+        }
+        rc.noLeidos = noLeidos.data;
+        rc.userService = new app.models.services.users();
+        rc.messageService = messageService;
     }
 
     function bandejaSalida(struct rc) {

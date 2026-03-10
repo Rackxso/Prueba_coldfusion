@@ -36,20 +36,35 @@ component {
         return { status: 200, data: message };
     }
 
-    public struct function getAllMessagesFromUser(){
-        
+    public struct function getAllMessagesFromUser( numeric page = 1, numeric pageSize = 3 ){
+        var offset = ( arguments.page - 1 ) * arguments.pageSize;
+
         var messages = queryExecute(
             "SELECT m.*, u.Nickname
             FROM message m
             JOIN user u ON m.refSender = u.IDUser
             WHERE m.refRecipient = :id
-            ORDER BY m.DateTime DESC",
+            ORDER BY m.DateTime DESC
+            LIMIT #arguments.pageSize# OFFSET #offset#",
             { id: session.idUser }
         );
-        if(messages.recordCount == 0){
+
+        var total = queryExecute(
+            "SELECT COUNT(*) as total FROM message WHERE refRecipient = :id",
+            { id: session.idUser }
+        );
+
+        if( messages.recordCount == 0 ){
             return { status: 203 };
         }
-        return { status: 200, data: messages };
+        return {
+            status   : 200,
+            data     : messages,
+            total    : total.total,
+            page     : arguments.page,
+            pageSize : arguments.pageSize,
+            totalPages: ceiling( total.total / arguments.pageSize )
+        };
     }
 
     public struct function getAllMessagesSentFromUser(){
@@ -114,13 +129,18 @@ component {
         if(recipientExists.recordCount == 0){
             return { status: 404};
         }
-        var nextChat = queryExecute(
-            "SELECT COALESCE(MAX(iDChat), 0) + 1 AS nextId FROM message"
-        );
+        if( structKeyExists(rc, "idChat") AND len(trim(rc.idChat)) ) {
+            var chatId = rc.idChat;
+        } else {
+            var nextChat = queryExecute(
+                "SELECT COALESCE(MAX(iDChat), 0) + 1 AS nextId FROM message"
+            );
+            var chatId = nextChat.nextId;
+        }
 
         queryExecute(
             "INSERT INTO message (refSender, refRecipient, Subject, Body, iDChat) VALUES (:sender, :recipient, :subject, :body, :idChat)",
-            { sender: session.idUser, recipient: rc.recipient, subject: rc.subject, body: rc.body, idChat: nextChat.nextId }
+            { sender: session.idUser, recipient: rc.recipient, subject: rc.subject, body: rc.body, idChat: chatId }
         );
         return { status: 200};
     }
