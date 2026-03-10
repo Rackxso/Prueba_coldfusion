@@ -39,6 +39,21 @@ component {
         return { status: 200, data: user };
     }
 
+    public struct function getUserByEmail( string email ) {
+        var result = queryExecute(
+            "SELECT IDUser, Nickname, Email FROM user WHERE Email = :email",
+            { email: arguments.email }
+        );
+
+        if ( result.recordCount EQ 0 ) {
+            return { status: 404 };
+        }
+
+        return { status: 200, data: result };
+    }
+
+    
+
     public struct function getCurrentUserNickname(){
         var statusCode = 200;
         var idUser = session.idUser;

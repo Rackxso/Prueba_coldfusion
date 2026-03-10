@@ -156,4 +156,27 @@ component {
         rc.exception = request.exception;
     }
 
+    function agregarContacto( struct rc ) {
+        if ( structKeyExists( rc, "email" ) AND len( trim( rc.email ) ) ) {
+            var userService  = new app.models.services.users();
+            var contactService = new app.models.services.contacts();
+
+            var usuario = userService.getUserByEmail( rc.email );
+
+            if ( usuario.status EQ 200 ) {
+                contactService.createContact( { idContact: usuario.data.IDUser[1] } );
+            }
+        }
+
+        location( url="?action=main.listaContactos", addToken=false );
+    }
+
+    function eliminarContacto( struct rc ) {
+        if ( structKeyExists( rc, "id" ) ) {
+            var contactService = new app.models.services.contacts();
+            contactService.deleteContact( { idContact: rc.id } );
+        }
+
+        location( url="?action=main.listaContactos", addToken=false );
+    }
 }
