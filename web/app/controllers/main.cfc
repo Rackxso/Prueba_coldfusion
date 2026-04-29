@@ -36,8 +36,9 @@ component {
     function home( struct rc ) {
         var messageService = new app.models.services.messages();
         var page = structKeyExists( rc, 'page' ) ? rc.page : 1;
+        var search = structKeyExists( rc, 'search' ) ? trim( rc.search ) : "";
 
-        var resultado = messageService.getAllMessagesFromUser( page );
+        var resultado = messageService.getAllMessagesFromUser( page = page, search = search );
         var noLeidos  = messageService.getUnreadCount();
 
         if ( resultado.status EQ 200 ) {
@@ -52,6 +53,7 @@ component {
         rc.noLeidos = noLeidos.data;
         rc.userService = new app.models.services.users();
         rc.messageService = messageService;
+        rc.search = search;
     }
 
     function bandejaSalida(struct rc) {

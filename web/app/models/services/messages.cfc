@@ -36,22 +36,38 @@ component {
         return { status: 200, data: message };
     }
 
-    public struct function getAllMessagesFromUser( numeric page = 1, numeric pageSize = 3 ){
+    public struct function getAllMessagesFromUser( numeric page = 1, numeric pageSize = 3, string search = "" ){
         var offset = ( arguments.page - 1 ) * arguments.pageSize;
+
+        var baseParams = { id: session.idUser };
+        var baseWhere  = " WHERE m.refRecipient = :id";
+
+        if ( len( trim( arguments.search ) ) ) {
+            baseParams.search = "%" & arguments.search & "%";
+            baseWhere &= " AND ( m.Subject LIKE :search OR m.Body LIKE :search OR u.Nickname LIKE :search )";
+        }
 
         var messages = queryExecute(
             "SELECT m.*, u.Nickname
             FROM message m
             JOIN user u ON m.refSender = u.IDUser
-            WHERE m.refRecipient = :id
+            #baseWhere#
             ORDER BY m.DateTime DESC
             LIMIT #arguments.pageSize# OFFSET #offset#",
-            { id: session.idUser }
+            baseParams
         );
 
+        var totalWhere  = " WHERE refRecipient = :id";
+        var totalParams = { id: session.idUser };
+
+        if ( len( trim( arguments.search ) ) ) {
+            totalParams.search = "%" & arguments.search & "%";
+            totalWhere &= " AND ( Subject LIKE :search OR Body LIKE :search )";
+        }
+
         var total = queryExecute(
-            "SELECT COUNT(*) as total FROM message WHERE refRecipient = :id",
-            { id: session.idUser }
+            "SELECT COUNT(*) as total FROM message #totalWhere#",
+            totalParams
         );
 
         if( messages.recordCount == 0 ){

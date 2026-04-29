@@ -77,9 +77,16 @@
             <cfelse>
                 <span></span>
             </cfif>
-
-            <input type="text" placeholder="#lang.buscar#"
-                class="border border-line dark:border-gray-600 rounded-md px-3 py-1.5 text-xs text-ink dark:text-white bg-paper dark:bg-gray-700 w-48 outline-none transition-colors duration-200 focus:border-accent placeholder:text-ink-ghost dark:placeholder:text-gray-500">
+            
+            <form method="get" action="" class="flex items-center gap-2">
+                <input type="hidden" name="action" value="main.home">
+                <input 
+                    type="text" 
+                    name="search"
+                    placeholder="#lang.buscar#"
+                    value="#structKeyExists(rc, 'search') ? rc.search : ''#"
+                    class="border border-line dark:border-gray-600 rounded-md px-3 py-1.5 text-xs text-ink dark:text-white bg-paper dark:bg-gray-700 w-48 outline-none transition-colors duration-200 focus:border-accent placeholder:text-ink-ghost dark:placeholder:text-gray-500">
+            </form>
         </div>
 
         <cfif rc.mensajes.recordCount EQ 0>

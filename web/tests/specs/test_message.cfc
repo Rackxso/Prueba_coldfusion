@@ -188,6 +188,57 @@ component extends="testbox.system.BaseSpec" {
             });
         });
 
+        describe("Busqueda de mensajes del usuario", function(){
+
+            var msg = "";
+            var termino = "BusquedaTestCF";
+
+            beforeEach(function(){
+                session.idUser = 1;
+                msg = new app.models.services.messages();
+                transaction action="begin";
+                queryExecute(
+                    "INSERT INTO message (refSender, refRecipient, Subject, Body) VALUES (:sender, :recipient, :subject, :body)",
+                    { 
+                        sender: 2, 
+                        recipient: 1, 
+                        subject: "Asunto #termino#", 
+                        body: "Cuerpo que contiene #termino#" 
+                    }
+                );
+            });
+
+            afterEach(function(){
+                transaction action="rollback";
+                queryExecute(
+                    "DELETE FROM message WHERE Subject LIKE :subject",
+                    { subject: "%#termino#%" }
+                );
+            });
+
+            it("Filtra correctamente por texto", function(){
+                var resultado = msg.getAllMessagesFromUser( page = 1, pageSize = 10, search = termino );
+
+                expect( isStruct( resultado ) ).toBeTrue();
+                expect( resultado.status ).toBe( 200 );
+                expect( structKeyExists( resultado, "data" ) ).toBeTrue();
+                expect( resultado.data.recordCount ).toBeGT( 0 );
+
+                for ( var i = 1; i <= resultado.data.recordCount; i++ ) {
+                    var contenido = resultado.data.Subject[ i ] & " " & resultado.data.Body[ i ];
+                    expect( findNoCase( termino, contenido ) ).toBeGT( 0 );
+                }
+            });
+
+            it("Devuelve 203 cuando no hay coincidencias", function(){
+                var resultado = msg.getAllMessagesFromUser( page = 1, pageSize = 10, search = "termino_que_no_existe_zzzz" );
+
+                expect( isStruct( resultado ) ).toBeTrue();
+                expect( resultado.status ).toBe( 203 );
+                expect( structKeyExists( resultado, "data" ) ).toBeFalse();
+            });
+        });
+
         describe("Escritura de mensajes", function(){
 
             var msg = "";

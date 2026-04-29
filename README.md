@@ -1,4 +1,4 @@
-﻿# 📬 Correo.
+# 📬 Correo.
 
 Aplicación web de mensajería interna desarrollada con ColdFusion, HTML, CSS y JavaScript.
 
@@ -86,6 +86,18 @@ correo/
     └── tests/
         └── specs/              # Especificaciones de tests
 ```
+
+---
+
+## 🔍 Búsqueda de mensajes
+
+En la bandeja de entrada (`home`) dispones de una barra de búsqueda que permite filtrar los mensajes:
+
+- **Por remitente**: se busca sobre el campo `Nickname` del usuario que envía el mensaje.
+- **Por asunto**: se busca texto dentro del campo `Subject`.
+- **Por contenido**: se busca texto dentro del campo `Body`.
+
+La búsqueda se realiza en el servidor y respeta la **paginación** ya existente en la bandeja de mensajes.
 
 ---
 
